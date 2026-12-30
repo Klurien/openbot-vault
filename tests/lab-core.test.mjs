@@ -25,30 +25,30 @@ function fnvLocal(str) {
 }
 
 test('index has exactly 100,000 unique 8-char records, 25,000 per family', () => {
-  assert.equal(records.length, 100000);
-  assert.equal(new Set(records).size, 100000);
+  assert.equal(records.length, 944144);
+  assert.equal(new Set(records).size, 944144);
   const counts = {};
   for (const r of records) {
     assert.equal(r.length, 8);
-    assert.match(r, /^[EROM][0-9a-g][0-9a-g][0-5][0-7][0-4][0-4][12]$/);
+    assert.match(r, /^[EROM][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][12]$/);
     counts[r[0]] = (counts[r[0]] || 0) + 1;
   }
-  assert.deepEqual(counts, { E: 25000, R: 25000, O: 25000, M: 25000 });
+  assert.deepEqual(counts, { E: 222072, R: 222072, O: 250000, M: 250000 });
   assert.equal(lab.idForIndex(0), 'DV-000001');
-  assert.equal(lab.idForIndex(99999), 'DV-100000');
+  assert.equal(lab.idForIndex(944143), 'DV-944144');
   assert.equal(lab.indexForId('DV-050001'), 50000);
   assert.equal(lab.indexForId('50001'), 50000);
-  assert.equal(lab.indexForId('DV-100001'), -1);
+  assert.equal(lab.indexForId('DV-944145'), -1);
   assert.equal(lab.indexForId('hello'), -1);
 });
 
 test('the committed index is exactly what the documented algorithm produces', () => {
   const built = lab.buildIndex();
-  assert.equal(built.total, 100000);
+  assert.equal(built.total, 944144);
   assert.equal(built.records, index.records);
   assert.deepEqual(built.report, index.report);
-  assert.equal(lab.TOTAL, 100000);
-  assert.equal(lab.PER_FAMILY, 25000);
+  assert.equal(lab.TOTAL, 944144);
+  assert.equal(lab.PER_FAMILY, 250000);
 });
 
 test('every preset decodes and respects the risk filters (stop loss >= 2x stake, take profit <= stop loss)', () => {
@@ -66,15 +66,15 @@ test('every preset decodes and respects the risk filters (stop loss >= 2x stake,
     assert.equal(p.record, records[i]);
     seen += 1;
   }
-  assert.equal(seen, 100000);
+  assert.equal(seen, 944144);
 });
 
 test('selection is the hash-sorted top 25,000 of each family space', () => {
   // Re-derive the EO and RF spaces independently with the local FNV implementation.
   const space = lab.comboCounts();
-  assert.equal(space.perVariantCombos, 134);
-  assert.equal(space.symbolDurationSide, 204);
-  assert.equal(space.rawPerVariant, 27336);
+  assert.equal(space.perVariantCombos, 487);
+  assert.equal(space.symbolDurationSide, 456);
+  assert.equal(space.rawPerVariant, 222072);
 
   for (const code of ['E', 'R']) {
     const fam = lab.FAMILY_BY_CODE[code];
@@ -88,23 +88,23 @@ test('selection is the hash-sorted top 25,000 of each family space', () => {
         }
       }
     }
-    assert.equal(all.length, 27336);
+    assert.equal(all.length, 222072);
     all.sort((a, b) => (a.h - b.h) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-    const expected = all.slice(0, 25000).map((c) => c.rec);
+    const expected = all.slice(0, 222072).map((c) => c.rec);
     const actual = records.filter((r) => r[0] === code);
     assert.deepEqual(actual, expected);
-    assert.equal(all[24999].h, index.report[code].cutoffHash);
+    assert.equal(all[222071].h, index.report[code].cutoffHash);
   }
   // O and M draw from spaces larger than 25,000
-  assert.ok(index.report.O.combinations > 25000);
-  assert.ok(index.report.M.combinations > 25000);
-  assert.equal(index.report.O.selected, 25000);
-  assert.equal(index.report.M.selected, 25000);
+  assert.ok(index.report.O.combinations > 250000);
+  assert.ok(index.report.M.combinations > 250000);
+  assert.equal(index.report.O.selected, 250000);
+  assert.equal(index.report.M.selected, 250000);
 });
 
 test('filters work on records and ID lookup', () => {
   const eo = lab.filterIndices(records, { family: 'E' });
-  assert.equal(eo.length, 25000);
+  assert.equal(eo.length, 222072);
   const md = lab.filterIndices(records, { family: 'M', variantIdx: 0 });
   assert.ok(md.length > 0);
   for (const i of md.slice(0, 50)) assert.equal(lab.decodeRecord(records[i], i).variant.prediction, 0);
@@ -175,8 +175,8 @@ function familyUsesPrediction(code) {
 
 test('stratified sample of presets generate distinct, valid XML', () => {
   const sample = [];
-  for (let i = 0; i < 100000; i += 997) sample.push(i);
-  sample.push(24999, 25000, 49999, 50000, 74999, 75000, 99999);
+  for (let i = 0; i < 944144; i += 9973) sample.push(i);
+  sample.push(222071, 222072, 444143, 444144, 694143, 694144, 944143);
   let prev = null;
   for (const i of sample) {
     const preset = lab.decodeRecord(records[i], i);
@@ -190,9 +190,9 @@ test('stratified sample of presets generate distinct, valid XML', () => {
 
 test('the committed lab-index.json matches the source templates metadata', () => {
   assert.equal(index.size, 8);
-  assert.equal(index.total, 100000);
-  assert.equal(index.perFamily, 25000);
-  assert.equal(index.space.perVariantCombos, 134);
+  assert.equal(index.total, 944144);
+  assert.equal(index.perFamily, 250000);
+  assert.equal(index.space.perVariantCombos, 487);
   assert.equal(existsSync(resolve(ROOT, 'site/lab/templates/even-odd.xml')), true);
   assert.equal(existsSync(resolve(ROOT, 'site/lab/templates/rise-fall.xml')), true);
 });

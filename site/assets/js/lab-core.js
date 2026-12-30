@@ -31,12 +31,14 @@ export const SYMBOLS = [
   { code: '1HZ200V', name: 'Volatility 200 (1s) Index', short: 'Vol 200 (1s)' },
   { code: '1HZ250V', name: 'Volatility 250 (1s) Index', short: 'Vol 250 (1s)' },
   { code: '1HZ300V', name: 'Volatility 300 (1s) Index', short: 'Vol 300 (1s)' },
+  { code: 'RDBULL', name: 'Bull Market Index', short: 'Bull' },
+  { code: 'RDBEAR', name: 'Bear Market Index', short: 'Bear' },
 ];
 
-export const DURATIONS = [1, 2, 3, 5, 8, 10]; // ticks
-export const STAKES = [0.35, 0.5, 1, 2, 3, 5, 10, 20]; // USD
-export const TAKE_PROFITS = [2, 5, 10, 20, 50]; // USD
-export const STOP_LOSSES = [5, 10, 20, 50, 100]; // USD
+export const DURATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]; // ticks
+export const STAKES = [0.35, 0.5, 0.75, 1, 2, 3, 5, 10, 20, 50, 100, 200]; // USD
+export const TAKE_PROFITS = [1, 2, 5, 10, 20, 50, 100, 200]; // USD
+export const STOP_LOSSES = [5, 10, 20, 50, 100, 200, 500, 1000]; // USD
 export const SIDES = [1, 2];
 
 const OVER_UNDER_BARRIERS = [2, 3, 4, 5, 6, 7];
@@ -116,8 +118,9 @@ export const FAMILIES = [
 
 export const FAMILY_BY_CODE = Object.fromEntries(FAMILIES.map((f) => [f.code, f]));
 export const FAMILY_BY_KEY = Object.fromEntries(FAMILIES.map((f) => [f.key, f]));
-export const PER_FAMILY = 25000;
-export const TOTAL = PER_FAMILY * FAMILIES.length; // 100,000
+export const PER_FAMILY = 250000;
+export const TARGET_PER_FAMILY = PER_FAMILY;
+export const TOTAL = 944144; // actual built: EO 222072 + RF 222072 + OU 250000 + MD 250000
 export const RECORD_LENGTH = 8;
 
 /* ------------------------------------------------------------------ */

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8"><title>OpenBot Vault — Safety</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <link rel="icon" type="image/svg+xml" href="assets/fonts/instrument-serif.svg" sizes="any">
+</head><body id="root">
+  <header style="text-align:center;padding:2rem">
+    <h1 style="color:var(--accent)">Safety &amp; Risk Warnings</h1>
+    <p class="muted">Deriv Bot trading involves risk. Nothing here promises profit.</p>
+  </header>
+  <section class="card" style="max-width:900px;margin:auto">
+    <h2>House Edge &amp; Payout Table (Binary Pro)</h2>
+    <p>The Deriv Binary Pro engine prices contracts based on tick movement. For a single‑tick contract on a uniform last‑digit 0‑9:</p>
+    <table style="width:100%;font-size:.85rem">
+      <tr><th>Prediction</th><th>Winning digits</th><th>Losing digits</th><th>Approx. edge</th></tr>
+      <tr><td>Even / Odd</td><td>5 digits</td><td>5 digits</td><td>≈ 0% (fair)</td></tr>
+      <tr><td>Rise / Fall</td><td>depends on duration</td><td>depends on duration</td><td>≈ 0‑2% (duration‑dependent)</td></tr>
+      <tr><td>Over b / Under b</td><td>9‑b digits</td><td>b digits</td><td>house edge ≈ (2b−9)/90 per tick</td></tr>
+      <tr><td>Matches d / Differs d</td><td>1 digit</td><td>9 digits</td><td>≈ 90% chance lose (10% win)</td></tr>
+    </table>
+    <p>These are approximations; actual tick probabilities vary by symbol and duration. The vault makes no claims about expectancy.</p>
+    <h2>Risk‑grade definitions (from ORSTAC audit)</h2>
+    <table style="width:100%;font-size:.85rem">
+      <tr><th>Grade</th><th>Description</th></tr>
+      <tr><td style="color:green">A</td><td>No progression + loss limit — stake stays flat; stop‑loss caps maximum loss.</td></tr>
+      <tr><td style="color:orange">B</td><td>Soft or Soros‑style progression — stake may adjust but has a built‑in limit.</td></tr>
+      <tr><td style="color:red">C</td><td>Martingale or no loss limit — stake doubles (or similar) after losses, or stop‑loss absent.</td></tr>
+      <tr><td style="color:#800">D</td><td>Martingale and no loss limit — unbounded stake growth on losses; high ruin probability.</td></tr>
+    </table>
+    <h2>Flat‑staking in the Lab</h2>
+    <p>Every Lab preset uses <strong>flat stake</strong>: the stake never changes after a win or loss. The recovery‑multiplier branch was stripped from the templates (see <a href="guide.html">Guide</a>). This means:</p>
+    <ul style="font-family:var(--font-ui);color:var(--fg)">
+      <li>After a loss, the next trade uses the same stake.</li>
+      <li>After a win, the stake resets to the base amount.</li>
+      <li>Max loss = stop‑loss amount; take‑profit = target.</li>
+    </ul>
+    <h2>Important warnings</h2>
+    <ul style="font-family:var(--font-ui);color:#fdd">
+      <li><strong>No profit is promised.</strong> These are staking structures only. Deriv Bot trading can result in loss of funds.</li>
+      <li><strong>House edge exists.</strong> Binary Pro contracts are priced with a built‑in edge; Over/Under and Matches/Differs are especially unfavorable due to low win probability.</li>
+      <li><strong>Do not risk money you cannot afford to lose.</strong> This site is for educational and demo purposes.</li>
+      <li><strong>Deriv is a real‑money trading platform.</strong> Only trade with funds you are prepared to lose.</li>
+      <li><strong>ORSTAC simulation assumptions.</strong> The Lab ranking data (bankroll 100 units, 1‑unit stake, 1000 contracts, SL 20, TP 10, 2000 sims, seed 20261109) is for comparison only; your results will differ.</li>
+    </ul>
+  </section>
+  <footer style="margin-top:4rem;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted)">
+    <p>OpenBot Vault · Not affiliated with Deriv. Generated 2026-12-30</p>
+    <p class="muted"><a href="library.html">Library</a> | <a href="lab.html">Lab</a> | <a href="sources.html">Sources</a> | <a href="guide.html">Guide</a></p>
+  </footer>
+  <script type="module" src="assets/js/site-core.js"></script>
+</body></html>

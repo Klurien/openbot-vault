@@ -17,6 +17,8 @@ export function renderBusy(msg='Loading...', targetId='root'){
 export function onDomReady(cb){if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',cb);else cb()}
 // Simple fetch + JSON
 export async function json(url){const r=await fetch(url);if(!r.ok)throw new Error(`JSON ${r.status}`);return await r.json()}
+export async function loadJSON(url){ return json(url); }
+export function esc(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 // Pagination state
 export function makePager(total, pageSize=20, renderItem){
   let page=1, nPages=Math.max(1, Math.ceil(total/pageSize))

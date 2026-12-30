@@ -1,84 +1,364 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="utf-8"><title>OpenBot Vault — Library</title>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bot Library — OpenBot Vault</title>
+  <meta name="description" content="Browse and download 3,458 free Deriv bot XML strategies. Filter by family, grade, symbol, and more.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/instrument-serif.css">
+  <link rel="stylesheet" href="assets/fonts/space-grotesk.css">
+  <link rel="stylesheet" href="assets/fonts/jetbrains-mono.css">
   <link rel="stylesheet" href="assets/css/shared.css">
-  <link rel="icon" type="image/svg+xml" href="assets/fonts/instrument-serif.svg" sizes="any">
-</head><body id="root">
-  <header style="text-align:center;padding:2rem">
-    <h1 style="color:var(--accent)">Library</h1>
-    <p class="muted">Search 3,458 community Deriv Bot XML strategies</p>
-  </header>
-  <section class="card" style="max-width:900px;margin:auto;padding:1rem">
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom 1rem">
-      <input id="q" placeholder="Search bot name, symbol, family…" style="flex:1;padding:.5rem;border:1px solid var(--border);border-radius:.4rem;font-family:var(--font-mono)}">
-      <button class="btn" id="go">Go</button>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">OB</span><span>OpenBot Vault</span></a>
+      <div class="nav-links">
+        <a href="library.html" class="active hide-mobile">Library</a>
+        <a href="lab.html" class="hide-mobile">Bot Lab</a>
+        <a href="sources.html" class="hide-mobile">Sources</a>
+        <a href="safety.html" class="hide-mobile">Safety</a>
+        <a href="lab.html" class="nav-cta">Build a bot</a>
+      </div>
     </div>
-    <div id="list" style="max-height:70vh;overflow:auto"></div>
-    <div class="pagination" id="pagination"></div>
-  </section>
-  <footer style="margin-top:4rem;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted)">
-    <p>OpenBot Vault · Not affiliated with Deriv. 3,458 community bots · <a href="sources.html">Sources</a></p>
+  </nav>
+
+  <main class="section" style="padding-top:32px">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:20px">
+        <div>
+          <div class="eyebrow">Community bot store</div>
+          <h2 style="margin-bottom:6px">Browse free Deriv bots.</h2>
+          <p>3,458 community XML strategies. Filter, search, and download. Every bot is free — check the risk grade before using.</p>
+        </div>
+        <div class="results-count" id="results-count">Loading…</div>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters">
+          <div class="filter-block">
+            <div class="filter-title">Search</div>
+            <input id="q" class="filter-input" type="search" placeholder="Name, symbol, id…">
+          </div>
+          <div class="filter-block">
+            <div class="filter-title">Family</div>
+            <select id="family" class="filter-select">
+              <option value="">All families</option>
+              <option value="risefall">Rise / Fall</option>
+              <option value="overunder">Over / Under</option>
+              <option value="matchesdiffers">Matches / Differs</option>
+              <option value="evenodd">Even / Odd</option>
+              <option value="higherlower">Higher / Lower</option>
+              <option value="touchnotouch">Touch / No Touch</option>
+              <option value="staysinout">Stays In / Out</option>
+              <option value="endsinout">Ends In / Out</option>
+              <option value="accumulator">Accumulator</option>
+              <option value="multiplier">Multiplier</option>
+              <option value="asians">Asians</option>
+              <option value="runs">Runs</option>
+              <option value="reset">Reset</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="filter-block">
+            <div class="filter-title">Risk grade</div>
+            <div class="filter-chips" id="grade-chips">
+              <button class="chip active" data-grade="">All</button>
+              <button class="chip" data-grade="A">A</button>
+              <button class="chip" data-grade="B">B</button>
+              <button class="chip" data-grade="C">C</button>
+              <button class="chip" data-grade="D">D</button>
+            </div>
+          </div>
+          <div class="filter-block">
+            <div class="filter-title">Progression</div>
+            <select id="progression" class="filter-select">
+              <option value="">All</option>
+              <option value="none">None (flat)</option>
+              <option value="martingale">Martingale</option>
+              <option value="soft">Soft</option>
+              <option value="soros">Soros</option>
+            </select>
+          </div>
+          <div class="filter-block">
+            <div class="filter-title">Symbol</div>
+            <select id="symbol" class="filter-select">
+              <option value="">All symbols</option>
+            </select>
+          </div>
+          <div class="filter-block">
+            <div class="filter-title">Sort</div>
+            <select id="sort" class="filter-select">
+              <option value="featured">Featured (best sim score)</option>
+              <option value="grade">Grade (A first)</option>
+              <option value="name">Name A–Z</option>
+              <option value="new">Source / ID</option>
+            </select>
+          </div>
+          <div class="filter-stats">
+            <div><strong style="color:var(--fg)">Free downloads.</strong> No checkout.</div>
+            <div style="margin-top:8px">Grades describe staking structure, not profitability. <a href="safety.html" style="color:var(--accent)">Safety guide</a>.</div>
+          </div>
+        </aside>
+
+        <section>
+          <div class="shop-top">
+            <div class="search-bar">
+              <input id="q2" type="search" placeholder="Search 3,458 bots… (e.g. even odd, R_100, martingale)">
+              <button class="btn btn-primary" id="search-btn">Search</button>
+            </div>
+          </div>
+          <div id="grid" class="product-grid">
+            <div class="empty">Loading bots…</div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="m-cat">Bot details</div>
+          <h3 id="m-title">Bot</h3>
+        </div>
+        <button class="close-btn" id="m-close" aria-label="Close">×</button>
+      </div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 OpenBot Vault. Independent project.</span>
+        <span><a href="safety.html" style="color:var(--muted)">Risk & safety</a> · <a href="https://github.com/Klurien/openbot-vault" style="color:var(--muted)" target="_blank" rel="noopener">GitHub</a></span>
+      </div>
+    </div>
   </footer>
+
   <script type="module">
-  import { json, qs, qsa, ce, renderBusy } from './assets/js/site-core.js';
-  import { buildIndex, search as searchFn } from './assets/js/search.js';
+    import { loadJSON, esc } from './assets/js/site-core.js';
 
-  // Load community bots from stats/community data
-  const data = await json('data/community.json');
-  const bots = data.bots || [];
-  const index = buildIndex(bots);
+    const FAMILY_LABEL = {risefall:'Rise / Fall', overunder:'Over / Under', matchesdiffers:'Matches / Differs', evenodd:'Even / Odd', higherlower:'Higher / Lower', touchnotouch:'Touch / No Touch', staysinout:'Stays In / Out', endsinout:'Ends In / Out', accumulator:'Accumulator', multiplier:'Multiplier', asians:'Asians', runs:'Runs', reset:'Reset', other:'Other'};
+    const GRADE_RANK = {A:0,B:1,C:2,D:3,'':4};
+    const state = { bots: [], filtered: [], page: 1, perPage: 24, grade: '' };
+    const el = {
+      q: document.getElementById('q'),
+      q2: document.getElementById('q2'),
+      family: document.getElementById('family'),
+      progression: document.getElementById('progression'),
+      symbol: document.getElementById('symbol'),
+      sort: document.getElementById('sort'),
+      grid: document.getElementById('grid'),
+      pagination: document.getElementById('pagination'),
+      count: document.getElementById('results-count'),
+      modal: document.getElementById('modal'),
+      mTitle: document.getElementById('m-title'),
+      mCat: document.getElementById('m-cat'),
+      mBody: document.getElementById('m-body'),
+    };
 
-  function renderBot(b,i){
-    const grade = b.grade||'C';
-    return `
-      <div class="card" style="padding:.8rem;margin:.4rem 0" data-id="${b.id}" data-family="${b.family}" data-symbol="${b.symbol||''}">
-        <div style="display:flex;justify-content:space-between;align-items:baseline">
-          <span style="font-family:var(--font-mono);font-size:.8rem">${b.name||'Unnamed'}</span>
-          <span style="color:${grade==='A'? 'green' : grade==='B'?'orange':'red'}">${grade}</span>
-        </div>
-        <div style="font-size:.75rem;margin-top:.3rem;color:var(--muted)">
-          ${b.family||''} · ${b.symbol||''} · ${b.duration||'?'}t · ${b.stake||''} USD · ${b.tp||'?'} / ${b.sl||'?'} · ${b.progression||'none'} · ${b.contract||''}
-        </div>
-      </div>`
-  }
+    function labelFamily(f){ return FAMILY_LABEL[f] || (f || 'Other').replace(/_/g,' '); }
+    function gradeClass(g){ return {A:'badge-a',B:'badge-b',C:'badge-c',D:'badge-d'}[g] || ''; }
+    function fmt(v){ return v == null || v === '' ? '—' : String(v); }
+    function yesno(v){ return v === true ? 'Yes' : v === false ? 'No' : '—'; }
 
-  function filterBots(q){
-    if(!q||q.trim()==='') return bots.length
-    return searchFn(index, q.trim()).length
-  }
-
-  function renderList(filtered){
-    const container=document.getElementById('list')
-    container.innerHTML=''
-    if(filtered.length===0){container.innerHTML='<p class="muted">No bots match your query.</p>';return}
-    const pageSize=20, total=filtered.length, nPages=Math.ceil(total/pageSize)
-    const start=0, end=Math.min(pageSize,total)
-    for(let i=start;i<end;i++){
-      container.insertAdjacentHTML('beforeend', renderBot(filtered[i],i))
+    function botUrl(bot){
+      // Use the repo-relative url from data (e.g. xml/community/orstac/...)
+      if (bot.url) return bot.url;
+      return '#';
     }
-    const pag=document.getElementById('pagination')
-    pag.innerHTML=''
-    for(let p=1;p<=nPages;p++){
-      const btn=ce('div',{'class':'page '+(p===1?'active':''),'data-page':p},p)
-      btn.addEventListener('click',()=>{
-        qsa('.page',pag).forEach(x=>x.classList.remove('active'))
-        btn.classList.add('active')
-        const ps=(p-1)*pageSize, pe=Math.min(p*pageSize,total)
-        container.innerHTML=''
-        for(let i=ps;i<pe;i++) container.insertAdjacentHTML('beforeend',renderBot(filtered[i],i))
-      )
-      pag.appendChild(btn)
-    }
-  }
 
-  // init
-  document.getElementById('go').addEventListener('click',()=>{
-    const q=document.getElementById('q').value.trim()
-    const filtered=filterBots(q)
-    renderList(filtered)
-  })
-  // first page auto-render
-  renderList(bots.length)
+    function card(bot){
+      const name = bot.name || bot.id;
+      const family = labelFamily(bot.family);
+      const grade = bot.grade || '—';
+      const sym = bot.symbol || 'Any';
+      const stake = bot.stake != null ? bot.stake : '—';
+      const url = botUrl(bot);
+      return `
+      <article class="product-card">
+        <div class="product-top">
+          <span class="product-badge badge-free">FREE</span>
+          <span class="product-badge badge-grade ${gradeClass(grade)}">Grade ${esc(grade)}</span>
+        </div>
+        <div class="product-icon">
+          <div class="glyph">${esc((bot.family||'BT').slice(0,2).toUpperCase())}</div>
+          <div class="sub">${esc(sym)}</div>
+          <div class="sub2">${esc(bot.source || '')}</div>
+        </div>
+        <div class="product-cat">${esc(family)}</div>
+        <h3 class="product-name" title="${esc(name)}">${esc(name)}</h3>
+        <div class="product-specs">
+          <span class="spec">Stake: ${esc(String(stake))}</span>
+          <span class="spec">${esc(bot.tp ? 'TP' : 'No TP')}</span>
+          <span class="spec">${esc(bot.sl ? 'SL' : 'No SL')}</span>
+          <span class="spec">${esc(bot.progression || 'unknown')}</span>
+        </div>
+        <div class="product-bottom">
+          <div class="price"><span>$0</span></div>
+          <div class="product-actions">
+            <button class="btn btn-secondary btn-sm" data-view="${esc(bot.id)}">Details</button>
+            <a class="btn btn-primary btn-sm" href="${esc(url)}" download>Download</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function applyFilters(){
+      const q = (el.q.value || el.q2.value || '').trim().toLowerCase();
+      const family = el.family.value;
+      const progression = el.progression.value;
+      const symbol = el.symbol.value;
+      const grade = state.grade;
+      let out = state.bots.filter(b => {
+        if (family && b.family !== family) return false;
+        if (progression && b.progression !== progression) return false;
+        if (symbol && b.symbol !== symbol) return false;
+        if (grade && b.grade !== grade) return false;
+        if (q) {
+          const hay = `${b.name||''} ${b.id||''} ${b.symbol||''} ${b.family||''} ${b.source||''} ${b.contract||''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const sort = el.sort.value;
+      out.sort((a,b) => {
+        if (sort === 'name') return (a.name||'').localeCompare(b.name||'');
+        if (sort === 'grade') return (GRADE_RANK[a.grade] ?? 9) - (GRADE_RANK[b.grade] ?? 9) || (b.sim?.score||0)-(a.sim?.score||0);
+        if (sort === 'new') return (a.source||'').localeCompare(b.source||'') || (a.id||'').localeCompare(b.id||'');
+        // featured
+        const sa = (a.sim?.adm ? (a.sim.score||0) : -1);
+        const sb = (b.sim?.adm ? (b.sim.score||0) : -1);
+        return sb - sa || (GRADE_RANK[a.grade] ?? 9) - (GRADE_RANK[b.grade] ?? 9) || (a.name||'').localeCompare(b.name||'');
+      });
+      state.filtered = out;
+      state.page = 1;
+      render();
+    }
+
+    function render(){
+      const total = state.filtered.length;
+      const pages = Math.max(1, Math.ceil(total / state.perPage));
+      state.page = Math.min(state.page, pages);
+      const start = (state.page - 1) * state.perPage;
+      const items = state.filtered.slice(start, start + state.perPage);
+      el.count.textContent = `${total.toLocaleString()} bot${total===1?'':'s'}`;
+      el.grid.innerHTML = items.length ? items.map(card).join('') : '<div class="empty">No bots match these filters. Try clearing a filter.</div>';
+      renderPagination(pages);
+      // wire detail buttons
+      el.grid.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => {
+        const bot = state.bots.find(b => b.id === btn.dataset.view);
+        if (bot) openModal(bot);
+      }));
+    }
+
+    function renderPagination(pages){
+      if (pages <= 1) { el.pagination.innerHTML = ''; return; }
+      const p = state.page;
+      const btn = (label, page, disabled=false, active=false) => `<button class="page-btn ${active?'active':''}" data-page="${page}" ${disabled?'disabled':''}>${label}</button>`;
+      let html = '';
+      html += btn('←', p-1, p===1);
+      const windowSize = 5;
+      let s = Math.max(1, p - 2), e = Math.min(pages, s + windowSize - 1);
+      s = Math.max(1, e - windowSize + 1);
+      if (s > 1) { html += btn('1', 1, false, p===1); if (s > 2) html += `<span style="color:var(--muted);padding:0 6px">…</span>`; }
+      for (let i=s;i<=e;i++) html += btn(String(i), i, false, i===p);
+      if (e < pages) { if (e < pages-1) html += `<span style="color:var(--muted);padding:0 6px">…</span>`; html += btn(String(pages), pages, false, p===pages); }
+      html += btn('→', p+1, p===pages);
+      el.pagination.innerHTML = html;
+      el.pagination.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => {
+        const n = Number(b.dataset.page);
+        if (n >= 1 && n <= pages) { state.page = n; render(); window.scrollTo({top: 180, behavior:'smooth'}); }
+      }));
+    }
+
+    function openModal(bot){
+      el.mCat.textContent = labelFamily(bot.family);
+      el.mTitle.textContent = bot.name || bot.id;
+      const sim = bot.sim ? `${bot.sim.score ?? '—'} (admitted: ${bot.sim.adm ? 'yes':'no'}, ruin: ${bot.sim.ruin ?? '—'}, tp: ${bot.sim.tp ?? '—'}, sl: ${bot.sim.sl ?? '—'})` : '—';
+      el.mBody.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail"><span>ID</span><strong>${esc(bot.id)}</strong></div>
+          <div class="detail"><span>Source</span><strong>${esc(bot.source)}</strong></div>
+          <div class="detail"><span>Family</span><strong>${esc(labelFamily(bot.family))}</strong></div>
+          <div class="detail"><span>Trade type</span><strong>${esc(fmt(bot.trade_type))}</strong></div>
+          <div class="detail"><span>Symbol</span><strong>${esc(fmt(bot.symbol))}</strong></div>
+          <div class="detail"><span>Duration</span><strong>${esc(fmt(bot.duration))} ${esc(bot.duration_unit||'')}</strong></div>
+          <div class="detail"><span>Stake</span><strong>${esc(fmt(bot.stake))}</strong></div>
+          <div class="detail"><span>Progression</span><strong>${esc(fmt(bot.progression))}${bot.multiplier ? ' ×'+esc(bot.multiplier):''}</strong></div>
+          <div class="detail"><span>Take profit</span><strong>${esc(yesno(bot.tp))}</strong></div>
+          <div class="detail"><span>Stop loss</span><strong>${esc(yesno(bot.sl))}</strong></div>
+          <div class="detail"><span>Risk grade</span><strong>${esc(fmt(bot.grade))}</strong></div>
+          <div class="detail"><span>Compat</span><strong>${esc(fmt(bot.compat))}</strong></div>
+        </div>
+        <div class="detail"><span>ORSTAC simulation (assumptions apply)</span><strong style="font-size:13px">${esc(sim)}</strong></div>
+        <div class="detail"><span>File</span><strong style="font-size:13px">${esc(bot.file || '')}</strong></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+          <a class="btn btn-primary" href="${esc(botUrl(bot))}" download>Download XML</a>
+          <a class="btn btn-secondary" href="safety.html">Risk & safety</a>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:16px">Free download. No profit promised. Test on a Deriv demo account first. Grade reflects staking structure, not profitability.</p>
+      `;
+      el.modal.classList.add('open');
+      el.modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){ el.modal.classList.remove('open'); el.modal.setAttribute('aria-hidden','true'); }
+
+    function syncSearchInputs(source){
+      if (source === 'q') el.q2.value = el.q.value;
+      else el.q.value = el.q2.value;
+    }
+
+    async function main(){
+      // URL params
+      const params = new URLSearchParams(location.search);
+      if (params.get('family')) el.family.value = params.get('family');
+      if (params.get('q')) { el.q.value = params.get('q'); el.q2.value = params.get('q'); }
+      if (params.get('grade')) { state.grade = params.get('grade'); }
+
+      try {
+        const data = await loadJSON('data/community.json');
+        state.bots = data.bots || [];
+        // populate symbols
+        const syms = [...new Set(state.bots.map(b=>b.symbol).filter(Boolean))].sort();
+        for (const s of syms) {
+          const o = document.createElement('option'); o.value = s; o.textContent = s; el.symbol.appendChild(o);
+        }
+        // wire
+        el.q.addEventListener('input', () => { syncSearchInputs('q'); applyFilters(); });
+        el.q2.addEventListener('input', () => { syncSearchInputs('q2'); applyFilters(); });
+        document.getElementById('search-btn').addEventListener('click', () => { syncSearchInputs('q2'); applyFilters(); });
+        el.family.addEventListener('change', applyFilters);
+        el.progression.addEventListener('change', applyFilters);
+        el.symbol.addEventListener('change', applyFilters);
+        el.sort.addEventListener('change', applyFilters);
+        document.querySelectorAll('#grade-chips .chip').forEach(ch => {
+          if (ch.dataset.grade === state.grade) { document.querySelectorAll('#grade-chips .chip').forEach(x=>x.classList.remove('active')); ch.classList.add('active'); }
+          ch.addEventListener('click', () => {
+            document.querySelectorAll('#grade-chips .chip').forEach(x=>x.classList.remove('active'));
+            ch.classList.add('active');
+            state.grade = ch.dataset.grade || '';
+            applyFilters();
+          });
+        });
+        document.getElementById('m-close').addEventListener('click', closeModal);
+        el.modal.addEventListener('click', (e) => { if (e.target === el.modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        applyFilters();
+      } catch (e) {
+        console.error(e);
+        el.grid.innerHTML = '<div class="empty">Could not load the bot catalog. Make sure <code>data/community.json</code> is available.</div>';
+        el.count.textContent = 'Error';
+      }
+    }
+    main();
   </script>
-</body></html>
+</body>
+</html>

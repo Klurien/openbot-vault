@@ -1,142 +1,341 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-  <meta charset="utf-8"><title>OpenBot Vault — Bot Lab</title>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bot Lab — OpenBot Vault</title>
+  <meta name="description" content="Generate 100,000 deterministic Deriv bot presets. Pick family, symbol, stake, take profit, stop loss and download XML.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/instrument-serif.css">
+  <link rel="stylesheet" href="assets/fonts/space-grotesk.css">
+  <link rel="stylesheet" href="assets/fonts/jetbrains-mono.css">
   <link rel="stylesheet" href="assets/css/shared.css">
-  <link rel="icon" type="image/svg+xml" href="assets/fonts/instrument-serif.svg" sizes="any">
-</head><body id="root">
-  <header style="text-align:center;padding:2rem">
-    <h1 style="color:var(--accent)">Bot Lab</h1>
-    <p class="muted">Deterministic 100,000 preset generator · 4 families × 25,000 each</p>
-  </header>
-  <section class="card" style="max-width:900px;margin:auto">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin 1.5rem 0">
-      <!-- Family selector cards -->
-      <div class="card" style="cursor:pointer;padding:1rem;background:var(--bg-sub)" data-family="E" onclick="selectFamily('E')">
-        <h3>Even / Odd</h3><p>25,000 presets</p>
-      </div>
-      <div class="card" style="cursor:pointer;padding:1rem;background:var(--bg-sub)" data-family="R" onclick="selectFamily('R')">
-        <h3>Rise / Fall</h3><p>25,000 presets</p>
-      </div>
-      <div class="card" style="cursor:pointer;padding:1rem;background:var(--bg-sub)" data-family="O" onclick="selectFamily('O')">
-        <h3>Over / Under</h3><p>25,000 presets</p>
-      </div>
-      <div class="card" style="cursor:pointer;padding:1rem;background:var(--bg-sub)" data-family="M" onclick="selectFamily('M')">
-        <h3>Matches / Differs</h3><p>25,000 presets</p>
+  <style>
+    .config-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .config-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+    .config-card h3{margin:0 0 6px;font-size:20px}
+    .config-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+    .field select,.field input{width:100%;padding:12px 12px;background:#0f0f0f;border:1px solid var(--border2);border-radius:10px;color:var(--fg);font-size:14px}
+    .field select:focus,.field input:focus{outline:none;border-color:#666}
+    .fields-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .family-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .pill{padding:10px 14px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;font-weight:700}
+    .pill.active{background:var(--accent-soft);color:var(--accent);border-color:rgba(200,245,66,.35)}
+    .preview-box{background:#0f0f0f;border:1px solid var(--border);border-radius:12px;padding:16px;font-family:var(--font-mono);font-size:12px;color:#bdbdb5;white-space:pre-wrap;overflow:auto;max-height:320px}
+    .summary-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+    .summary-row span{color:var(--muted)}
+    .summary-row strong{font-family:var(--font-mono);font-size:13px}
+    .result-box{margin-top:18px;display:none}
+    .result-box.show{display:block}
+    .warn{color:var(--warn);font-size:13px;margin-top:10px}
+    @media (max-width:900px){.config-grid{grid-template-columns:1fr}.fields-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">OB</span><span>OpenBot Vault</span></a>
+      <div class="nav-links">
+        <a href="library.html" class="hide-mobile">Library</a>
+        <a href="lab.html" class="active hide-mobile">Bot Lab</a>
+        <a href="sources.html" class="hide-mobile">Sources</a>
+        <a href="safety.html" class="hide-mobile">Safety</a>
+        <a href="library.html" class="nav-cta">Browse bots</a>
       </div>
     </div>
+  </nav>
 
-    <div id="lab-controls" style="margin:1.5rem 0;display:none">
-      <label>Symbol: <select id="sym"><option value="">— all —</option></select></label>
-      <label>Variant: <select id="var"><option value="">— all —</option></select></label>
-      <label>Duration (ticks): <select id="dur"><option value="">— all —</option></select></label>
-      <label>Stake (USD): <select id="stk"><option value="">— all —</option></select></label>
-      <label>Take Profit (USD): <select id="tp"><option value="">— all —</option></select></label>
-      <label>Stop Loss (USD): <select id="sl"><option value="">— all —</option></select></label>
-      <label>Start Side: <select id="side"><option value="1">1</option><option value="2">2</option></select></label>
-      <button class="btn" id="gen">Generate XML</button>
-    </div>
+  <main class="section" style="padding-top:32px">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Product configurator</div>
+          <h2>Build your bot preset.</h2>
+          <p>100,000 deterministic flat-stake Deriv Bot XML presets. Pick your settings, preview, and download for free.</p>
+        </div>
+        <div class="note" style="max-width:420px"><strong style="color:var(--fg)">Free & deterministic.</strong> Same settings always produce the same preset ID. No profit promised.</div>
+      </div>
 
-    <div id="lab-results" style="margin:1.5rem 0;max-height:60vh;overflow:auto"></div>
-  </section>
-  <footer style="margin-top:4rem;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted)">
-    <p>OpenBot Vault · Not affiliated with Deriv. 100,000 deterministic presets · Generated 2026-12-30</p>
-    <p class="muted"><a href="guide.html">Guide</a> | <a href="safety.html">Safety</a> | <a href="about.html">About</a></p>
-  </footer>
-  <script type="module">
-  import * as lab from './assets/js/lab-core.js';
-  import { qs, ce } from './assets/js/site-core.js';
+      <div class="config-grid">
+        <div class="config-card">
+          <h3>Configure</h3>
+          <p>Choose a family and parameters. The generator finds the matching preset from the 100k set.</p>
 
-  const templates = {
-    eo: await (await fetch('site/lab/templates/even-odd.xml')).text(),
-    rf: await (await fetch('site/lab/templates/rise-fall.xml')).text(),
-  }
-
-  // populate symbols
-  const symOptions=[''] + lab.SYMBOLS.map(s=>`<option value="${s.code}">${s.code}</option>`).join('')
-  document.getElementById('sym').innerHTML=symOptions
-  document.getElementById('dur').innerHTML=lab.DURATIONS.map(d=>`<option value="${d}">${d}t</option>`).join('')
-  document.getElementById('stk').innerHTML=lab.STAKES.map(s=>`<option value="${s}">${s}</option>`).join('')
-  document.getElementById('tp').innerHTML=lab.TAKE_PROFITS.map(t=>`<option value="${t}">${t}</option>`).join('')
-  document.getElementById('sl').innerHTML=lab.STOP_LOSSES.map(s=>`<option value="${s}">${s}</option>`).join('')
-  document.getElementById('side').innerHTML='<option value="1">1</option><option value="2">2</option>'
-
-  let selectedFamily='E'
-
-  function selectFamily(code){
-    selectedFamily=code
-    const fam=lab.FAMILY_BY_CODE[code]
-    // update card highlights
-    document.querySelectorAll('#lab-controls .card').forEach(c=>c.style.background='var(--bg-sub)')
-    event.target.parentElement.style.background='var(--accent)'
-    // reset filters
-    document.getElementById('var').innerHTML=''
-    if(code==='E'||code==='R'){
-      fam.variants.forEach(v=>{const opt=ce('option',{value:v.key},v.label);document.getElementById('var').appendChild(opt)})
-    }else{
-      // O and M have many variants
-      // Over/Under barriers 2..7, Matches/Differs digits 0..9
-      [...document.getElementById('var').options].length>0||fam.variants.forEach(v=>{
-        const opt=ce('option',{value:v.key},v.label);document.getElementById('var').appendChild(opt)
-      })
-    }
-    document.getElementById('lab-controls').style.display='block'
-    document.getElementById('gen').onclick=e=>{
-      const sym=document.getElementById('sym').value||'R_10'
-      const varKey=document.getElementById('var').value||'eo'
-      const dur=Number(document.getElementById('dur').value)||5
-      const stk=Number(document.getElementById('stk').value)||1
-      const tp=Number(document.getElementById('tp').value)||10
-      const sl=Number(document.getElementById('sl').value)||20
-      const side=Number(document.getElementById('side').value)||1
-
-      // validate
-      if(lab.DURATIONS.indexOf(dur)===-1||lab.STAKES.indexOf(stk)===-1||lab.TAKE_PROFITS.indexOf(tp)===-1||lab.STOP_LOSSES.indexOf(sl)===-1){
-        alert('Invalid parameter');return
-      }
-      if(sl<2*stk){alert('Stop loss must be >= 2× stake');return}
-
-      // find matching record
-      const records=lab.parseRecords(lab.buildIndex().records)
-      const rec=records.find(r=>
-        r[0]===code &&
-        parseInt(r[1],36)===lab.FAMILY_BY_CODE[code].variants.findIndex(v=>v.key===varKey) &&
-        Number(r[2])===lab.SYMBOLS.findIndex(s=>s.code===sym) &&
-        Number(r[3])===dur &&
-        Number(r[4])===lab.STAKES.findIndex(s=>s===stk) &&
-        Number(r[5])===lab.TAKE_PROFITS.findIndex(t=>t===tp) &&
-        Number(r[6])===lab.STOP_LOSSES.findIndex(l=>l===sl) &&
-        Number(r[7])===side
-      )
-      if(!rec){ alert('No matching preset');return }
-
-      const preset=lab.decodeRecord(rec, records.indexOf(rec))
-      const xml=lab.xmlForPreset(preset, templates)
-      document.getElementById('lab-results').innerHTML=`
-        <div class="card" style="max-height:80vh">
-          <div style="font-family:var(--font-mono);font-size:.8rem;margin-bottom 1rem">
-            <strong>ID:</strong> ${preset.id}<br>
-            <strong>Family:</strong> ${preset.family.name}<br>
-            <strong>Variant:</strong> ${preset.variant.label}<br>
-            <strong>Symbol:</strong> ${preset.symbol.code} · ${preset.symbol.name}<br>
-            <strong>Duration:</strong> ${preset.duration}t<br>
-            <strong>Stake:</strong> ${preset.stake} USD<br>
-            <strong>Take Profit:</strong> ${preset.takeProfit} USD<br>
-            <strong>Stop Loss:</strong> ${preset.stopLoss} USD<br>
-            <strong>Side:</strong> ${preset.side} (${preset.sideName})<br>
-            <strong>Prediction:</strong> ${preset.prediction||'N/A'}
+          <div class="field">
+            <label>Family</label>
+            <div class="family-pills" id="family-pills">
+              <button class="pill active" data-family="E">Even / Odd</button>
+              <button class="pill" data-family="R">Rise / Fall</button>
+              <button class="pill" data-family="O">Over / Under</button>
+              <button class="pill" data-family="M">Matches / Differs</button>
+            </div>
           </div>
-          <button class="btn" onclick="downloadXml('${preset.id}')">Download XML</button>
-          <pre style="white-space:pre-wrap;font-size:.7rem;overflow:auto">${xml.substring(0,3000)}...</pre>
-        </div>`
-    }
-  }
 
-  function downloadXml(id){
-    const xmlElem=document.createElement('a')
-    xmlElem.href='data:application/xml;charset=utf-8,'+encodeURIComponent(document.getElementById('lab-results').querySelector('pre').textContent||'')
-    xmlElem.download=`openbot-vault-${id}-${selectedFamily}.xml`
-    document.body.appendChild(xmlElem); xmlElem.click(); document.body.removeChild(xmlElem)
-  }
+          <div class="fields-2">
+            <div class="field">
+              <label for="variant">Variant / Prediction</label>
+              <select id="variant"></select>
+            </div>
+            <div class="field">
+              <label for="symbol">Symbol</label>
+              <select id="symbol"></select>
+            </div>
+            <div class="field">
+              <label for="duration">Duration (ticks)</label>
+              <select id="duration"></select>
+            </div>
+            <div class="field">
+              <label for="stake">Stake (USD)</label>
+              <select id="stake"></select>
+            </div>
+            <div class="field">
+              <label for="tp">Take profit (USD)</label>
+              <select id="tp"></select>
+            </div>
+            <div class="field">
+              <label for="sl">Stop loss (USD)</label>
+              <select id="sl"></select>
+            </div>
+          </div>
+
+          <div class="field" style="max-width:220px">
+            <label for="side">Starting side</label>
+            <select id="side">
+              <option value="1">Side 1 (primary)</option>
+              <option value="2">Side 2 (opposite)</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+            <button class="btn btn-primary" id="generate">Generate preset</button>
+            <button class="btn btn-secondary" id="random">Randomize</button>
+          </div>
+          <div id="msg" class="warn" aria-live="polite"></div>
+        </div>
+
+        <div class="config-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+            <div>
+              <h3 style="margin-bottom:4px">Your preset</h3>
+              <p style="margin:0">Ready-to-import Deriv Bot XML.</p>
+            </div>
+            <span class="product-badge badge-free">FREE</span>
+          </div>
+
+          <div id="summary">
+            <div class="summary-row"><span>Preset ID</span><strong id="s-id">—</strong></div>
+            <div class="summary-row"><span>Family</span><strong id="s-family">—</strong></div>
+            <div class="summary-row"><span>Variant</span><strong id="s-variant">—</strong></div>
+            <div class="summary-row"><span>Symbol</span><strong id="s-symbol">—</strong></div>
+            <div class="summary-row"><span>Duration</span><strong id="s-duration">—</strong></div>
+            <div class="summary-row"><span>Stake / TP / SL</span><strong id="s-risk">—</strong></div>
+            <div class="summary-row"><span>Starting side</span><strong id="s-side">—</strong></div>
+            <div class="summary-row"><span>File</span><strong id="s-file">—</strong></div>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+            <button class="btn btn-primary" id="download" disabled>Download XML</button>
+            <button class="btn btn-secondary" id="copy-id" disabled>Copy preset ID</button>
+          </div>
+
+          <div class="result-box" id="result-box">
+            <div style="margin:18px 0 8px;font-size:13px;color:var(--muted);font-weight:700">XML preview</div>
+            <div class="preview-box" id="preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-bar" style="margin-top:32px">
+        <div class="trust-item"><strong>Deterministic</strong><span>Same inputs always map to the same preset ID.</span></div>
+        <div class="trust-item"><strong>Flat stake</strong><span>No martingale recovery. Stake stays fixed by design.</span></div>
+        <div class="trust-item"><strong>Risk limits</strong><span>Every preset includes take-profit and stop-loss values.</span></div>
+        <div class="trust-item"><strong>Demo first</strong><span>Import into Deriv Bot and test on demo before real use.</span></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 OpenBot Vault. Independent project.</span>
+        <span><a href="safety.html" style="color:var(--muted)">Risk & safety</a> · <a href="guide.html" style="color:var(--muted)">Guide</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as lab from './assets/js/lab-core.js';
+    import { loadJSON, esc } from './assets/js/site-core.js';
+
+    let selectedFamily = 'E';
+    let templates = null;
+    let records = null;
+    let currentPreset = null;
+    let currentXml = '';
+
+    const $ = (id) => document.getElementById(id);
+    const variantEl = $('variant');
+    const symbolEl = $('symbol');
+    const durationEl = $('duration');
+    const stakeEl = $('stake');
+    const tpEl = $('tp');
+    const slEl = $('sl');
+    const sideEl = $('side');
+    const msgEl = $('msg');
+
+    function setOptions(select, items, getValue, getLabel) {
+      select.innerHTML = items.map((item, i) => `<option value="${esc(String(getValue(item,i)))}">${esc(getLabel(item,i))}</option>`).join('');
+    }
+
+    function populateFamily() {
+      const fam = lab.FAMILY_BY_CODE[selectedFamily];
+      setOptions(variantEl, fam.variants, (_v,i) => i, (v) => v.label);
+      setOptions(symbolEl, lab.SYMBOLS, (_s,i) => i, (s) => `${s.code} — ${s.name}`);
+      setOptions(durationEl, lab.DURATIONS, (d) => d, (d) => `${d} tick${d===1?'':'s'}`);
+      setOptions(stakeEl, lab.STAKES, (s) => s, (s) => `$${s}`);
+      setOptions(tpEl, lab.TAKE_PROFITS, (t) => t, (t) => `$${t}`);
+      setOptions(slEl, lab.STOP_LOSSES, (s) => s, (s) => `$${s}`);
+      sideEl.innerHTML = `<option value="1">Side 1 (${esc(fam.variants[0].aName)})</option><option value="2">Side 2 (${esc(fam.variants[0].bName)})</option>`;
+      updateSideLabels();
+    }
+
+    function updateSideLabels() {
+      const fam = lab.FAMILY_BY_CODE[selectedFamily];
+      const vIdx = Number(variantEl.value || 0);
+      const v = fam.variants[vIdx] || fam.variants[0];
+      sideEl.options[0].textContent = `Side 1 (${v.aName})`;
+      sideEl.options[1].textContent = `Side 2 (${v.bName})`;
+    }
+
+    function getSelection() {
+      const fam = lab.FAMILY_BY_CODE[selectedFamily];
+      return {
+        family: selectedFamily,
+        variantIdx: Number(variantEl.value),
+        symbolIdx: Number(symbolEl.value),
+        durationIdx: lab.DURATIONS.indexOf(Number(durationEl.value)),
+        stakeIdx: lab.STAKES.indexOf(Number(stakeEl.value)),
+        tpIdx: lab.TAKE_PROFITS.indexOf(Number(tpEl.value)),
+        slIdx: lab.STOP_LOSSES.indexOf(Number(slEl.value)),
+        side: Number(sideEl.value),
+      };
+    }
+
+    function findRecord(sel) {
+      // record layout: [familyCode][variant36][symbol36][duration36][stake36][tp36][sl36][side]
+      const target = sel.family + [sel.variantIdx, sel.symbolIdx, sel.durationIdx, sel.stakeIdx, sel.tpIdx, sel.slIdx].map(n => n.toString(36)).join('') + String(sel.side);
+      // binary-ish scan not needed; 100k is small and we can index by string
+      return recordIndex.get(target);
+    }
+
+    let recordIndex = new Map();
+
+    function setSummary(preset, name) {
+      $('s-id').textContent = preset.id;
+      $('s-family').textContent = preset.family.name;
+      $('s-variant').textContent = preset.variant.label;
+      $('s-symbol').textContent = `${preset.symbol.code} — ${preset.symbol.name}`;
+      $('s-duration').textContent = `${preset.duration} tick${preset.duration===1?'':'s'}`;
+      $('s-risk').textContent = `$${preset.stake} / TP $${preset.takeProfit} / SL $${preset.stopLoss}`;
+      $('s-side').textContent = `Side ${preset.side} (${preset.sideName})`;
+      $('s-file').textContent = name;
+    }
+
+    async function generate() {
+      msgEl.textContent = '';
+      if (!records || !templates) { msgEl.textContent = 'Lab is still loading…'; return; }
+      const sel = getSelection();
+      const stake = lab.STAKES[sel.stakeIdx];
+      const tp = lab.TAKE_PROFITS[sel.tpIdx];
+      const sl = lab.STOP_LOSSES[sel.slIdx];
+      if (!(sl >= 2 * stake && tp <= sl)) {
+        msgEl.textContent = 'This combination is not in the preset set (rule: stop loss >= 2× stake and take profit <= stop loss).';
+        return;
+      }
+      const idx = findRecord(sel);
+      if (idx === undefined) {
+        msgEl.textContent = 'No preset found for this exact combination. Try a nearby setting (or use Randomize).';
+        return;
+      }
+      const preset = lab.decodeRecord(records[idx], idx);
+      currentPreset = preset;
+      currentXml = lab.xmlForPreset(preset, templates);
+      const name = lab.downloadName(preset);
+      setSummary(preset, name);
+      $('preview').textContent = currentXml.slice(0, 4000) + (currentXml.length > 4000 ? '\n\n<!-- preview truncated -->' : '');
+      $('result-box').classList.add('show');
+      $('download').disabled = false;
+      $('copy-id').disabled = false;
+      $('download').onclick = () => {
+        const blob = new Blob([currentXml], {type: 'application/xml'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      $('copy-id').onclick = async () => {
+        try { await navigator.clipboard.writeText(preset.id); $('copy-id').textContent = 'Copied!'; setTimeout(()=>$('copy-id').textContent='Copy preset ID', 1200); }
+        catch { msgEl.textContent = `Preset ID: ${preset.id}`; }
+      };
+    }
+
+    function randomize() {
+      const fam = lab.FAMILY_BY_CODE[selectedFamily];
+      variantEl.value = String(Math.floor(Math.random() * fam.variants.length));
+      symbolEl.value = String(Math.floor(Math.random() * lab.SYMBOLS.length));
+      durationEl.value = String(lab.DURATIONS[Math.floor(Math.random() * lab.DURATIONS.length)]);
+      // pick a valid risk combo
+      const valid = [];
+      for (let k=0;k<lab.STAKES.length;k++) for (let p=0;p<lab.TAKE_PROFITS.length;p++) for (let l=0;l<lab.STOP_LOSSES.length;l++) {
+        const stake=lab.STAKES[k], tp=lab.TAKE_PROFITS[p], sl=lab.STOP_LOSSES[l];
+        if (sl >= 2*stake && tp <= sl) valid.push([k,p,l]);
+      }
+      const [k,p,l] = valid[Math.floor(Math.random()*valid.length)];
+      stakeEl.value = String(lab.STAKES[k]);
+      tpEl.value = String(lab.TAKE_PROFITS[p]);
+      slEl.value = String(lab.STOP_LOSSES[l]);
+      sideEl.value = String(Math.random() < 0.5 ? 1 : 2);
+      updateSideLabels();
+      generate();
+    }
+
+    async function main(){
+      try {
+        const [indexData, eo, rf] = await Promise.all([
+          loadJSON('data/lab-index.json'),
+          fetch('lab/templates/even-odd.xml').then(r=>{if(!r.ok) throw new Error('template'); return r.text();}),
+          fetch('lab/templates/rise-fall.xml').then(r=>{if(!r.ok) throw new Error('template'); return r.text();}),
+        ]);
+        templates = { eo, rf };
+        records = indexData.records.split('\n');
+        recordIndex = new Map();
+        for (let i=0;i<records.length;i++) recordIndex.set(records[i], i);
+
+        populateFamily();
+        // wire
+        document.querySelectorAll('#family-pills .pill').forEach(p => p.addEventListener('click', () => {
+          document.querySelectorAll('#family-pills .pill').forEach(x=>x.classList.remove('active'));
+          p.classList.add('active');
+          selectedFamily = p.dataset.family;
+          populateFamily();
+          msgEl.textContent = '';
+        }));
+        variantEl.addEventListener('change', updateSideLabels);
+        $('generate').addEventListener('click', generate);
+        $('random').addEventListener('click', randomize);
+        // initial
+        randomize();
+      } catch (e) {
+        console.error(e);
+        msgEl.textContent = 'Could not load the Lab (data/templates missing). Please refresh or run locally.';
+      }
+    }
+    main();
   </script>
-</body></html>
+</body>
+</html>

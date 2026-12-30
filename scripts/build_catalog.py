@@ -376,6 +376,32 @@ SOURCES = [
         "roots": [REPOS / "extra-derivtested"],
         "note": "Large public community collection. No license file found; included as public-source mirror with attribution and removal on request.",
     },
+    {
+        "id": "superfree",
+        "import": True,
+        "priority": 37,
+        "name": "Manman-dev / superfree-binary-bot",
+        "owner": "Manman-dev/superfree-binary-bot",
+        "url": "https://github.com/Manman-dev/superfree-binary-bot",
+        "license": "No license file (public repo, removal on request)",
+        "license_file": None,
+        "license_holder": "",
+        "roots": [REPOS / "extra-superfree"],
+        "note": "Public community collection. No license file found; included as public-source mirror with attribution and removal on request.",
+    },
+    {
+        "id": "tikomart",
+        "import": True,
+        "priority": 38,
+        "name": "tikosteve5-maker / deriv-martingale-bot",
+        "owner": "tikosteve5-maker/deriv-martingale-bot",
+        "url": "https://github.com/tikosteve5-maker/deriv-martingale-bot",
+        "license": "No license file (public repo, removal on request)",
+        "license_file": None,
+        "license_holder": "",
+        "roots": [REPOS / "extra-tikomart"],
+        "note": "Public community collection. No license file found; included as public-source mirror with attribution and removal on request.",
+    },
 ]
 # Sources we never import are converted to link-out records below.
 

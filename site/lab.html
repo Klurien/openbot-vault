@@ -110,7 +110,6 @@
 
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
             <button class="btn btn-primary" id="generate">Generate preset</button>
-            <button class="btn btn-secondary" id="random">Randomize</button>
           </div>
           <div id="msg" class="warn" aria-live="polite"></div>
         </div>
@@ -284,25 +283,6 @@
       };
     }
 
-    function randomize() {
-      const fam = lab.FAMILY_BY_CODE[selectedFamily];
-      variantEl.value = String(Math.floor(Math.random() * fam.variants.length));
-      symbolEl.value = String(Math.floor(Math.random() * lab.SYMBOLS.length));
-      durationEl.value = String(lab.DURATIONS[Math.floor(Math.random() * lab.DURATIONS.length)]);
-      // pick a valid risk combo
-      const valid = [];
-      for (let k=0;k<lab.STAKES.length;k++) for (let p=0;p<lab.TAKE_PROFITS.length;p++) for (let l=0;l<lab.STOP_LOSSES.length;l++) {
-        const stake=lab.STAKES[k], tp=lab.TAKE_PROFITS[p], sl=lab.STOP_LOSSES[l];
-        if (sl >= 2*stake && tp <= sl) valid.push([k,p,l]);
-      }
-      const [k,p,l] = valid[Math.floor(Math.random()*valid.length)];
-      stakeEl.value = String(lab.STAKES[k]);
-      tpEl.value = String(lab.TAKE_PROFITS[p]);
-      slEl.value = String(lab.STOP_LOSSES[l]);
-      sideEl.value = String(Math.random() < 0.5 ? 1 : 2);
-      updateSideLabels();
-      generate();
-    }
 
     async function main(){
       try {
@@ -327,9 +307,8 @@
         }));
         variantEl.addEventListener('change', updateSideLabels);
         $('generate').addEventListener('click', generate);
-        $('random').addEventListener('click', randomize);
         // initial
-        randomize();
+        generate();
       } catch (e) {
         console.error(e);
         msgEl.textContent = 'Could not load the Lab (data/templates missing). Please refresh or run locally.';

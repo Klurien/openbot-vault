@@ -1,0 +1,2037 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable type="" id="6o_9Nu#$3m#.?zV=ahjK" islocal="false" iscloud="false">Prediction</variable>
+    <variable type="" id="rUPB[)tUi3we;byHr`7]" islocal="false" iscloud="false">Time</variable>
+    <variable type="" id="RHgF*C%#h{|Ha5u;#5j?" islocal="false" iscloud="false">Initial Amount</variable>
+    <variable type="" id="K[O?$oC@acQqB^+{4rY7" islocal="false" iscloud="false">Digit</variable>
+    <variable type="" id="FlX%77!9AMWGEu#,)Nme" islocal="false" iscloud="false">Stop Loss</variable>
+    <variable type="" id="(obU$~2J]hr/k0`hgX8/" islocal="false" iscloud="false">Win Amount</variable>
+    <variable type="" id="a?$LW}C4v+XX:Lc%6-OS" islocal="false" iscloud="false">Expected Profit</variable>
+    <variable type="" id="Mfiajf2J5+B)N:},etXH" islocal="false" iscloud="false">text</variable>
+    <variable type="" id="~!tF0V:xI|G1eC#YQla#" islocal="false" iscloud="false">text1</variable>
+    <variable type="" id="8W$QW?vc?M5QSvP#mi5G" islocal="false" iscloud="false">text2</variable>
+    <variable type="" id="UZK`N)xF:nxq.#a.^X#A" islocal="false" iscloud="false">text3</variable>
+    <variable id="PfxVXdW_QE9qN_oJKkre">UTT | Bot Name</variable>
+    <variable id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</variable>
+    <variable id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</variable>
+    <variable id="HDNoxNm80XjAzqbxdyeZ">UTT | Martingale Multiplier</variable>
+    <variable id="ORMtlwdLFkRebGl5Yw_y">UTT | Max Stake</variable>
+    <variable id="cYvXFttAjRe0pTKsbnUh">UTT | Take Profit</variable>
+    <variable id="zYdPRQmnpKCOzUpNhNdr">UTT | Stop Loss</variable>
+    <variable id="b.I--fuoPUuIO26LJnL_">UTT | Loss Streak Reset</variable>
+    <variable id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</variable>
+    <variable id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</variable>
+    <variable id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</variable>
+    <variable id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</variable>
+    <variable id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</variable>
+  </variables>
+  <block type="trade_definition" id=":qop?f-Rt_oxDb_fpwwC" deletable="false" x="0" y="60">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="?itYYppJ=nH@Jb|i[UjH" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_index</field>
+        <field name="SUBMARKET_LIST">random_index</field>
+        <field name="SYMBOL_LIST">R_100</field>
+        <next>
+          <block type="trade_definition_tradetype" id="!ZvI|pKz]l^_Pf@)nud/" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">overunder</field>
+            <next>
+              <block type="trade_definition_alternate_markets" id="peiDXCRPF83fPzCoStMe">
+                <field name="ALTERNATE_MARKETS">FALSE</field>
+                <field name="ALTERNATE_RUNS">1</field>
+                <next>
+                  <block type="trade_definition_scan_all_markets" id="3sdX5SY9kBdWHUJk7vMv">
+                    <field name="SCAN_ALL_MARKETS">FALSE</field>
+                    <next>
+                      <block type="trade_definition_contracttype" id=":?5(qm$^BMEpi6Np+WYw" deletable="false" movable="false">
+                        <field name="TYPE_LIST">both</field>
+                        <next>
+                          <block type="trade_definition_candleinterval" id="v}0Ku3),p%`iB(iO?*91" deletable="false" movable="false">
+                            <field name="CANDLEINTERVAL_LIST">60</field>
+                            <next>
+                              <block type="trade_definition_restartbuysell" id="%[j6jF?w)Wi|km(?#R5@" deletable="false" movable="false">
+                                <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                                <next>
+                                  <block type="trade_definition_restartonerror" id="KUn8E2E(RinXy2O`].Qe" deletable="false" movable="false">
+                                    <field name="RESTARTONERROR">FALSE</field>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="notify" id="oLW64APvCkChxsL:gLoA">
+        <field name="NOTIFICATION_TYPE">info</field>
+        <field name="NOTIFICATION_SOUND">announcement</field>
+        <value name="MESSAGE">
+          <shadow type="text" id="nT3xqFHjxSn83_dc18mo">
+            <field name="TEXT"></field>
+          </shadow>
+          <block type="text" id="DB.W_xZicYp:c:NBKzh7">
+            <field name="TEXT">UTT | 0,1 2 Rush-Hour Digit Over Ai D_Bot | Ultimate Trading Tools (UTT) | ultimatetrading.tools | Telegram: @Ultimate_Trading_Tools</field>
+          </block>
+        </value>
+        <next>
+          <block type="notify" id="hRD3CG9zkfZ0pjdfe72X">
+            <field name="NOTIFICATION_TYPE">success</field>
+            <field name="NOTIFICATION_SOUND">silent</field>
+            <value name="MESSAGE">
+              <shadow type="text" id="qvHj7OwQRX9sCiY0ltQk">
+                <field name="TEXT"></field>
+              </shadow>
+              <block type="text" id="imM:lMyej1Bl.-yzakh.">
+                <field name="TEXT">Licensed for ultimateblocks.tools | dbot.ultimatedigits.ai - UTT lock active (removing the lock stops the bot)</field>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set" id="oDXW0aD03SzAAoArfKlk">
+                <field name="VAR" id="PfxVXdW_QE9qN_oJKkre">UTT | Bot Name</field>
+                <value name="VALUE">
+                  <block type="text" id="OgLRzAI6YXV9AXP33K-i">
+                    <field name="TEXT">0,1 2 Rush-Hour Digit Over Ai D_Bot</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="N6k18ECamw_o48q-i7SJ">
+                    <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="REEmaRSsN1DBxyJ82LhN">
+                        <field name="NUM">10</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="C.skLJddYgVzmlugccDy">
+                        <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="K.9zBX3VvxJtNv-dbu8G">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="N6oNM976bfrgvHjd7o25">
+                            <field name="VAR" id="HDNoxNm80XjAzqbxdyeZ">UTT | Martingale Multiplier</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="8Bo5TPb8DebGR.Y49cq9">
+                                <field name="NUM">2.1</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="x7_Xd.n5qYFGV_eSaY0i">
+                                <field name="VAR" id="ORMtlwdLFkRebGl5Yw_y">UTT | Max Stake</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="NwCB_F5JTsYGZxlwrkH-">
+                                    <field name="NUM">50</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="Jkks0RCGz4KHipAOESWP">
+                                    <field name="VAR" id="cYvXFttAjRe0pTKsbnUh">UTT | Take Profit</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="V7coMEfY7jx2w-uTCUGn">
+                                        <field name="NUM">100</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="XYVd1RCNVW46eF:h6uUX">
+                                        <field name="VAR" id="zYdPRQmnpKCOzUpNhNdr">UTT | Stop Loss</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="is7Dp3_be6d3:fpMfAu1">
+                                            <field name="NUM">999</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set" id="AKPlTgsughHb8VfKSJmI">
+                                            <field name="VAR" id="b.I--fuoPUuIO26LJnL_">UTT | Loss Streak Reset</field>
+                                            <value name="VALUE">
+                                              <block type="math_number" id="c9ASpkZvPreqx4OD:XP5">
+                                                <field name="NUM">6</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="variables_set" id="tXNnZkw5hN2IP02xTevn">
+                                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                <value name="VALUE">
+                                                  <block type="variables_get" id="cj1slFczvZB-BB7yA:Vc">
+                                                    <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="variables_set" id="nX.-EhjcILUhVrQTBBgI">
+                                                    <field name="VAR" id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</field>
+                                                    <value name="VALUE">
+                                                      <block type="math_number" id="sFPPIjNMZt87uM-6fS_J">
+                                                        <field name="NUM">0</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="variables_set" id="JsSqDty:BFrgZXblNOC-">
+                                                        <field name="VAR" id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</field>
+                                                        <value name="VALUE">
+                                                          <block type="math_number" id="C55WQ7trm5hsDex:dmBC">
+                                                            <field name="NUM">0</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="variables_set" id="0NUEHJmBEL5iQ_5OPxLx">
+                                                            <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="fmfkPTK9gBlnUP2E9s.F">
+                                                            <field name="NUM">0</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="Y32lduQ4:zG1Zz551NiQ">
+                                                            <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="R23e0AK9pf:5gGFJoxM5">
+                                                            <field name="NUM">0</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="notify" id="29Bd8FF33.AQ8AmoY_ho">
+                                                            <field name="NOTIFICATION_TYPE">info</field>
+                                                            <field name="NOTIFICATION_SOUND">silent</field>
+                                                            <value name="MESSAGE">
+                                                            <shadow type="text" id="BfqLxmgjYfmnRSlsCe-u">
+                                                            <field name="TEXT"></field>
+                                                            </shadow>
+                                                            <block type="text" id="vKafyoA87L5Wo2yC-Oo8">
+                                                            <field name="TEXT">UTT MM: 0 Flat | 1 Martingale | 2 D'Alembert | 3 Oscar's Grind | 4 1-3-2-6 | 5 Reverse Martingale | 6 Reverse D'Alembert | 7 Bot's original staking</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="iQ*thi!YE]actMV9dWh;">
+                                                            <field name="VAR" id="6o_9Nu#$3m#.?zV=ahjK" variabletype="">Prediction</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="$y)]o@aao]k30(jg8p{Y">
+                                                            <field name="NUM">2</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="$ZQT]$3N:d(#(o-WV=bZ">
+                                                            <field name="VAR" id="rUPB[)tUi3we;byHr`7]" variabletype="">Time</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="HorjK@.xeBUl*X[S}1dQ">
+                                                            <field name="NUM">10</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="eR+.Q:X#73sWbv,hzT{S">
+                                                            <field name="VAR" id="K[O?$oC@acQqB^+{4rY7" variabletype="">Digit</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="jWa+]-y]ty1bjJit`hGH">
+                                                            <field name="NUM">2</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="NI,2eNL2_QK(e-D4x_k7">
+                                                            <field name="VAR" id="FlX%77!9AMWGEu#,)Nme" variabletype="">Stop Loss</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="DMMWov0;LH4(QT7fPqwc">
+                                                            <field name="NUM">999</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="2TD*d=dt$K1gT(lE9S.A">
+                                                            <field name="VAR" id="a?$LW}C4v+XX:Lc%6-OS" variabletype="">Expected Profit</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="ctE9jGYlD|J,mUtuC_XB">
+                                                            <field name="NUM">100</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="$h*wvk~U.q_nk,f`LjAB">
+                                                            <field name="VAR" id="RHgF*C%#h{|Ha5u;#5j?" variabletype="">Initial Amount</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="D[$pg3@)j3%.wXI(GK9m">
+                                                            <field name="NUM">10</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id=")nPz(e:,wzaWD~GZ6BMi">
+                                                            <field name="VAR" id="(obU$~2J]hr/k0`hgX8/" variabletype="">Win Amount</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="eG@`RP%F)R[`{?ztM|#X">
+                                                            <field name="NUM">10</field>
+                                                            </block>
+                                                            </value>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="notify" id="9Q?c[eSG~Gt9xlK(@E;]">
+        <field name="NOTIFICATION_TYPE">success</field>
+        <field name="NOTIFICATION_SOUND">silent</field>
+        <value name="MESSAGE">
+          <shadow type="text" id="b9Op]71n_P8Z;1]CUeln">
+            <field name="TEXT">Rush_Hour_Digit Over Ai D_Bot </field>
+          </shadow>
+        </value>
+        <next>
+          <block type="trade_definition_tradeoptions" id=":3$pEV~+2ksBxh.k-8mz">
+            <mutation xmlns="http://www.w3.org/1999/xhtml" has_first_barrier="false" has_second_barrier="false" has_prediction="true"/>
+            <field name="DURATIONTYPE_LIST">t</field>
+            <value name="DURATION">
+              <shadow type="math_number_positive" id="ujZCidawk1wKTLwW3Xzh">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <value name="AMOUNT">
+              <shadow type="math_number_positive" id="YCyNbuHabhN0oFULDXmg">
+                <field name="NUM">1</field>
+              </shadow>
+              <block type="utt_licence_lock" id="7::Iwax7a8gdFx50iCKc">
+                <field name="HOST">ultimateblocks.tools | dbot.ultimatedigits.ai</field>
+                <value name="STAKE">
+                  <shadow type="math_number" id="ZyJU4fSLcRZ_5gcS6GPZ">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="math_constrain" id="8Ki1LWFpo02K06q1fdG9">
+                    <value name="VALUE">
+                      <shadow type="math_number" id="1XKKS0GBhPrWNcU3I0X8">
+                        <field name="NUM">50</field>
+                      </shadow>
+                      <block type="logic_ternary" id="dMatRDSt6IRxehfQpGgw">
+                        <value name="IF">
+                          <block type="logic_compare" id="bu4vsfiCQHoTxzk7bm8r">
+                            <field name="OP">EQ</field>
+                            <value name="A">
+                              <block type="variables_get" id="VBVGoz0mygtavniMlEH-">
+                                <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="ukOsE:Egh0BZZj5SOCu6">
+                                <field name="NUM">7</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="THEN">
+                          <block type="variables_get" id="=X9;-ChoE%DdTg{d-5?x">
+                            <field name="VAR" id="RHgF*C%#h{|Ha5u;#5j?" variabletype="">Initial Amount</field>
+                          </block>
+                        </value>
+                        <value name="ELSE">
+                          <block type="variables_get" id="mWyyr.QSvrY7o5YMNK83">
+                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="LOW">
+                      <shadow type="math_number" id=".PbG8gBpnlqbNwB3zHSI">
+                        <field name="NUM">1</field>
+                      </shadow>
+                      <block type="math_number" id="hOra20VJWB4ZjuN0_3md">
+                        <field name="NUM">0.35</field>
+                      </block>
+                    </value>
+                    <value name="HIGH">
+                      <shadow type="math_number" id="Sad-x7D8ZgKmsaLr3.x-">
+                        <field name="NUM">100</field>
+                      </shadow>
+                      <block type="variables_get" id="kwooeg-sUbO:0KCZ4ZTY">
+                        <field name="VAR" id="ORMtlwdLFkRebGl5Yw_y">UTT | Max Stake</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="PREDICTION">
+              <shadow type="math_number_positive" id="laaM^s|tJo1+xJhs1-og">
+                <field name="NUM">1</field>
+              </shadow>
+            </value>
+            <field name="CURRENCY_LIST">USD</field>
+            <field name="AMOUNT_LIMITS"></field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="A@wh(k(@=jnC|)]O]b[G" collapsed="true" x="982" y="60">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="procedures_callnoreturn" id="OdlJhEwkkyEAAa5qYPvZ">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" name="UTT | Money Management"/>
+        <next>
+          <block type="controls_if" id="AfxxnG38:87tItRhqEfp">
+            <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+            <value name="IF0">
+              <block type="logic_operation" id="JClxt10F1X336x-jiAHD">
+                <field name="OP">OR</field>
+                <value name="A">
+                  <block type="logic_compare" id="uraj4lIZCXOGDAfB-E4K">
+                    <field name="OP">GTE</field>
+                    <value name="A">
+                      <block type="total_profit" id="k.xI2LSRGJCBFSdnSU:d"/>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="8OAhYAuiVpGVQomd-Ges">
+                        <field name="VAR" id="cYvXFttAjRe0pTKsbnUh">UTT | Take Profit</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="logic_compare" id="AlHLpD4Qe_ZyW_Z1-Ln_">
+                    <field name="OP">LTE</field>
+                    <value name="A">
+                      <block type="total_profit" id="LhgcZYbHRTMikUq.4sgC"/>
+                    </value>
+                    <value name="B">
+                      <block type="math_arithmetic" id="k.AdhE8_JzCZAVSgPjp5">
+                        <field name="OP">MINUS</field>
+                        <value name="A">
+                          <shadow type="math_number" id="vXG__JPjXw7os41l1yFW">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="math_number" id="PH_N1L5I_XAyBHgGb2tg">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <shadow type="math_number" id="uCYbTXoTHno1ZgnB6eUj">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="variables_get" id="OaXML.WVJcuIltp8pXhd">
+                            <field name="VAR" id="zYdPRQmnpKCOzUpNhNdr">UTT | Stop Loss</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="controls_if" id="dfSJ26BvUQpjXu5ph78o">
+                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+                <value name="IF0">
+                  <block type="logic_compare" id="p_3UZAW_pQ7xnFLF8I8M">
+                    <field name="OP">GTE</field>
+                    <value name="A">
+                      <block type="total_profit" id="df70arIi6szM.Vh6AtLD"/>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="6LsgP0ZT-_HwK.EqYZ3j">
+                        <field name="VAR" id="cYvXFttAjRe0pTKsbnUh">UTT | Take Profit</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="notify" id="seMYpb3cJXlauFcLNa2A">
+                    <field name="NOTIFICATION_TYPE">success</field>
+                    <field name="NOTIFICATION_SOUND">job-done</field>
+                    <value name="MESSAGE">
+                      <shadow type="text" id="gX2y4MEHa-fdkGev0M7C">
+                        <field name="TEXT"></field>
+                      </shadow>
+                      <block type="text" id="ZICEtsj_Xe02Sn5DPMO6">
+                        <field name="TEXT">UTT | TAKE PROFIT reached - session closed. ultimatetrading.tools</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="notify" id="qhpr-nz1G.N2Uhodd7jV">
+                    <field name="NOTIFICATION_TYPE">error</field>
+                    <field name="NOTIFICATION_SOUND">error</field>
+                    <value name="MESSAGE">
+                      <shadow type="text" id="CQXZqTpQ-o:P2S_H24LF">
+                        <field name="TEXT"></field>
+                      </shadow>
+                      <block type="text" id="I95wDOCNqRhkg5tlsD_L">
+                        <field name="TEXT">UTT | STOP LOSS reached - session closed. ultimatetrading.tools</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="controls_if" id="oZbD0nv7,]s3Un#+rM]Y">
+                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+                <value name="IF0">
+                  <block type="contract_check_result" id="m;jJqfSn!*]t)6u,[61j">
+                    <field name="CHECK_RESULT">win</field>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="text_join" id="},Bd%nCJ_8{EwaxNk#*/">
+                    <field name="VARIABLE" id="Mfiajf2J5+B)N:},etXH" variabletype="">text</field>
+                    <statement name="STACK">
+                      <block type="text_statement" id="T5AXR3[d?z0qZHwrQB%O">
+                        <value name="TEXT">
+                          <shadow type="text" id="h5cZ(Lc%EfIpiHBkA+(n">
+                            <field name="TEXT"/>
+                          </shadow>
+                          <block type="text" id="8gYLoN8$U~c%qdmOSbkB">
+                            <field name="TEXT">Won:</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="text_statement" id="@~I2tVHUmCd,BVA)8,@p">
+                            <value name="TEXT">
+                              <shadow type="text" id="zhboK?Kv#B0Peo%N`w_4">
+                                <field name="TEXT"/>
+                              </shadow>
+                              <block type="read_details" id="qppX6f/JZ6c@[]FTuLMS">
+                                <field name="DETAIL_INDEX">4</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="notify" id="Z}%*7xK~ZP|L5[6Y]pVb">
+                        <field name="NOTIFICATION_TYPE">success</field>
+                        <field name="NOTIFICATION_SOUND">silent</field>
+                        <value name="MESSAGE">
+                          <block type="variables_get" id="Qu|.v255ddt#xui!N@~o">
+                            <field name="VAR" id="Mfiajf2J5+B)N:},etXH" variabletype="">text</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="]`OdG`$2dCv3)=#bT~X5">
+                            <field name="VAR" id="RHgF*C%#h{|Ha5u;#5j?" variabletype="">Initial Amount</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="YjpAt2Z?=?yyZ@}8*}X#">
+                                <field name="VAR" id="(obU$~2J]hr/k0`hgX8/" variabletype="">Win Amount</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="ajD)ap9LzkRN2MT6[b4F">
+                                <field name="VAR" id="6o_9Nu#$3m#.?zV=ahjK" variabletype="">Prediction</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="4mu^b9,Ah~sJMlr7h2/,">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="N^o5BT}Xz6eS{iygl1DD">
+                                    <field name="VAR" id="K[O?$oC@acQqB^+{4rY7" variabletype="">Digit</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="~4[(iqYO@LC?H#TCiQyc">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="Qt^[a|~{`Kzs+xnD$An7">
+                                        <field name="VAR" id="rUPB[)tUi3we;byHr`7]" variabletype="">Time</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="i#:7FMBSnux6];iGuh3E">
+                                            <field name="NUM">5</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="trade_again" id="P{}v8lOSwlkWD!hexg~C"/>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="text_join" id="or5ji$/QnB=$mJZBBdev">
+                    <field name="VARIABLE" id="~!tF0V:xI|G1eC#YQla#" variabletype="">text1</field>
+                    <statement name="STACK">
+                      <block type="text_statement" id=",;;@7b}T%E8f7YS^icvZ">
+                        <value name="TEXT">
+                          <shadow type="text" id="Hk=;slKIydPcvR#%q59e">
+                            <field name="TEXT"/>
+                          </shadow>
+                          <block type="text" id="Z5lqWel`q`PQw;dpF-Cd">
+                            <field name="TEXT">Lost: </field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="text_statement" id=")MQzdoaA7cc/T+FD{RYg">
+                            <value name="TEXT">
+                              <shadow type="text" id="7$muC1]$m;NQg=tF1afA">
+                                <field name="TEXT"/>
+                              </shadow>
+                              <block type="math_single" id="}l#Cr9JF#i@r::yP[`_T">
+                                <field name="OP">ABS</field>
+                                <value name="NUM">
+                                  <shadow type="math_number" id="Kn~U0[,_k`rRJLk3C65B">
+                                    <field name="NUM">9</field>
+                                  </shadow>
+                                  <block type="read_details" id="*9)@l-B0Wsl_KAtM,flh">
+                                    <field name="DETAIL_INDEX">4</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="notify" id="v^g|@Sb{F=f1ldTvV;,z">
+                        <field name="NOTIFICATION_TYPE">warn</field>
+                        <field name="NOTIFICATION_SOUND">silent</field>
+                        <value name="MESSAGE">
+                          <block type="variables_get" id="nan~F[:FL3Gn(u{-`V]n">
+                            <field name="VAR" id="~!tF0V:xI|G1eC#YQla#" variabletype="">text1</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="f;Boj=atgxlm%Cfk=%H6">
+                            <field name="VAR" id="rUPB[)tUi3we;byHr`7]" variabletype="">Time</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="C75j6Q!MsJ-nJSvD@0:X">
+                                <field name="NUM">7</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="S4@+x6k#[uQ?y*:I.o?P">
+                                <field name="VAR" id="6o_9Nu#$3m#.?zV=ahjK" variabletype="">Prediction</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="g.@t^H8pmATnDf^Ii2VF">
+                                    <field name="NUM">5</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="math_change" id="k,vU[^qf.i_LR!!nlbq#">
+                                    <field name="VAR" id="RHgF*C%#h{|Ha5u;#5j?" variabletype="">Initial Amount</field>
+                                    <value name="DELTA">
+                                      <shadow type="math_number" id="V*|`H[Pl~3LjoXDMBBxr">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="math_arithmetic" id="8`2R/cgyoooQKXp:BG5Z">
+                                        <field name="OP">MULTIPLY</field>
+                                        <value name="A">
+                                          <shadow type="math_number" id="e:JcJL23vX7}7YQQSlYH">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="math_single" id="4/j7ZyFgRk?_uaZ+tm+d">
+                                            <field name="OP">ABS</field>
+                                            <value name="NUM">
+                                              <shadow type="math_number" id="]5L)ct_}pGZh[iUopc0l">
+                                                <field name="NUM">9</field>
+                                              </shadow>
+                                              <block type="read_details" id="=/@Hk9{4tp%`BI]t:eAD">
+                                                <field name="DETAIL_INDEX">4</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <shadow type="math_number" id="ydG~}OD6b7sl5~/+wu)]">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="math_number" id="nt?jYo/_H~#P+Ati6WgH">
+                                            <field name="NUM">3.41</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+                  <block type="text_join" id="j;x,2TT8zls[0d=iKu%L">
+                    <field name="VARIABLE" id="8W$QW?vc?M5QSvP#mi5G" variabletype="">text2</field>
+                    <statement name="STACK">
+                      <block type="text_statement" id="70MS;Fv#:LEhB]`Jxxb?">
+                        <value name="TEXT">
+                          <shadow type="text" id="SrJ?.t$sC5j^#DZ~I[^2">
+                            <field name="TEXT"/>
+                          </shadow>
+                          <block type="text" id="M%#z^!NwD#ew|^z=ga@6">
+                            <field name="TEXT">Total Profit: </field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="text_statement" id="1KYIDeXn$:6($6zh]~)t">
+                            <value name="TEXT">
+                              <shadow type="text" id="B}Q!^(0i/^^L3FSGpkfY">
+                                <field name="TEXT"/>
+                              </shadow>
+                              <block type="total_profit" id="#S8EFEye4^B?mhW-qkqg"/>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="notify" id="ntaJ7?lwb`nXalrm3!3O">
+                        <field name="NOTIFICATION_TYPE">info</field>
+                        <field name="NOTIFICATION_SOUND">silent</field>
+                        <value name="MESSAGE">
+                          <block type="variables_get" id="Cp3`V4%XtF:Hk`zF(:Ln">
+                            <field name="VAR" id="8W$QW?vc?M5QSvP#mi5G" variabletype="">text2</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="controls_if" id="*Md/SL-_ucLbSO}^-Ja2">
+                            <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+                            <value name="IF0">
+                              <block type="logic_compare" id="Vvbuz#qDrfw~e|RU#o~7">
+                                <field name="OP">LT</field>
+                                <value name="A">
+                                  <block type="total_profit" id="T|Ao9A{Rv|B%Wsh.`I0$"/>
+                                </value>
+                                <value name="B">
+                                  <block type="variables_get" id="~jjTJUe2d8,]PFq4`*HY">
+                                    <field name="VAR" id="a?$LW}C4v+XX:Lc%6-OS" variabletype="">Expected Profit</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="controls_if" id="ei-5;xxa[!|HdDHFb5E/">
+                                <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+                                <value name="IF0">
+                                  <block type="logic_operation" id="-4CausFD`)y9=xg^iJTz">
+                                    <field name="OP">AND</field>
+                                    <value name="A">
+                                      <block type="math_number_property" id="=_3k_LHhL8A_sHqO7sLq">
+                                        <mutation xmlns="http://www.w3.org/1999/xhtml" divisor_input="false"/>
+                                        <field name="PROPERTY">NEGATIVE</field>
+                                        <value name="NUMBER_TO_CHECK">
+                                          <shadow type="math_number" id="i}xrQHk8t~{,f_N~5D^x">
+                                            <field name="NUM">0</field>
+                                          </shadow>
+                                          <block type="total_profit" id="?C{7vplH6]N:^hR8^rQ0"/>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="logic_compare" id="dWBVyc(@Ffaa~^IxHu%)">
+                                        <field name="OP">GTE</field>
+                                        <value name="A">
+                                          <block type="math_single" id="}3tubuzn(E(zyuH8=[bB">
+                                            <field name="OP">ABS</field>
+                                            <value name="NUM">
+                                              <shadow type="math_number" id="`?n/,[M=ZlMtZD%p*[,F">
+                                                <field name="NUM">9</field>
+                                              </shadow>
+                                              <block type="total_profit" id="Bru*C?wYT6KZQ@#`/G4q"/>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="variables_get" id="axUbr0`(K-:Y];/{rMG;">
+                                            <field name="VAR" id="FlX%77!9AMWGEu#,)Nme" variabletype="">Stop Loss</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="text_print" id="`jmHE*9r)GLbS-[xP;*%">
+                                    <value name="TEXT">
+                                      <shadow type="text" id="UeUFvDNg*#ON+1e{8?y{">
+                                        <field name="TEXT">Stop Loss</field>
+                                      </shadow>
+                                    </value>
+                                  </block>
+                                </statement>
+                                <statement name="ELSE">
+                                  <block type="timeout" id="$p?Z^;THV0n?i|BeQ;Pd">
+                                    <statement name="TIMEOUTSTACK">
+                                      <block type="trade_again" id="(:r?2H9Nd`oDa~*)NnOG"/>
+                                    </statement>
+                                    <value name="SECONDS">
+                                      <shadow type="math_number" id="Qr:OOT)aPAU_;nYqRxSH">
+                                        <field name="NUM">30</field>
+                                      </shadow>
+                                    </value>
+                                  </block>
+                                </statement>
+                              </block>
+                            </statement>
+                            <statement name="ELSE">
+                              <block type="text_join" id="w4{}8mI;~Vcu}+pVlg?#">
+                                <field name="VARIABLE" id="UZK`N)xF:nxq.#a.^X#A" variabletype="">text3</field>
+                                <statement name="STACK">
+                                  <block type="text_statement" id=",$aD@b2vNC:{,!=+[t@0">
+                                    <value name="TEXT">
+                                      <shadow type="text" id="f58xWdwv~TVr]34`|6mH">
+                                        <field name="TEXT"/>
+                                      </shadow>
+                                      <block type="text" id="NO*ijwTO{e@xH/M`!o(f">
+                                        <field name="TEXT">$Total Profit Hit. Bot Courtesy of Ultimate Trading Scripts:- (T.me/binaryboss101) $$$= </field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="text_statement" id="ee%cOe~q~1M_Kl^Q,}%{">
+                                        <value name="TEXT">
+                                          <shadow type="text" id="OXQ`0]xFpn%q$$e?Yp^E">
+                                            <field name="TEXT"/>
+                                          </shadow>
+                                          <block type="total_profit" id="r;a8_e8pNeADlwzZich2"/>
+                                        </value>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="text_print" id="xu2y8.!*8Ak=z|kvQ]W(">
+                                    <value name="TEXT">
+                                      <shadow type="text" id="_YYr9^H^p,-2Er:bm$28">
+                                        <field name="TEXT">abc</field>
+                                      </shadow>
+                                      <block type="variables_get" id="MIY3].pk}Ps|(i}vZe{g">
+                                        <field name="VAR" id="UZK`N)xF:nxq.#a.^X#A" variabletype="">text3</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" id="k;kU)^[*9AV^Pj=3mK;U" deletable="false" x="0" y="948">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="notify" id="I*,b4-i@J~(qLF$5p50l">
+        <field name="NOTIFICATION_TYPE">success</field>
+        <field name="NOTIFICATION_SOUND">silent</field>
+        <value name="MESSAGE">
+          <block type="last_digit" id="0;Q5/pnCY9gSOyY5/FV|"/>
+        </value>
+        <next>
+          <block type="controls_if" id="h=gaaDVt3cot[u$.[ZcW">
+            <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+            <value name="IF0">
+              <block type="logic_compare" id="^rg#yFv2IM~-}{SrBSY?">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="last_digit" id="afhIZ+D#ys9O%J8i9611"/>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="am2R{redIy^jMI9ih`=}">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="M9,GTiB$_lG0e]I]B9=:">
+                <field name="VAR" id="K[O?$oC@acQqB^+{4rY7" variabletype="">Digit</field>
+                <value name="VALUE">
+                  <block type="math_number" id="sUS-(Qf6sP,34y-+yGUq">
+                    <field name="NUM">4</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="controls_if" id="e}[N?zBJ=n)rgtEmhF:J">
+                <value name="IF0">
+                  <block type="logic_operation" id="-4#$b1~%(e:(_87:J!8F">
+                    <field name="OP">OR</field>
+                    <value name="A">
+                      <block type="logic_compare" id="l!ww8nchg+}ny2?`$GDc">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="last_digit" id="fPw;*cF7X2=x$ok^]+$|"/>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="~{M(t5RRfIC3~E^9xw1j">
+                            <field name="NUM">7</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="rDzYc7`mW?8Q0;4@Ki6P">
+                        <field name="NUM">2</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="variables_set" id="{e44PpWtBUV-J?FNb_d.">
+                    <field name="VAR" id="rUPB[)tUi3we;byHr`7]" variabletype="">Time</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="*+e?p($DD5f+iFish*%T">
+                        <field name="NUM">5</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="purchase" id="Km?#.Q)=u/[Q*1-3N_Wd">
+                        <field name="PURCHASE_LIST">DIGITOVER</field>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+                  <block type="variables_set" id=";}[^o/#F09J={J+pcWWU">
+                    <field name="VAR" id="K[O?$oC@acQqB^+{4rY7" variabletype="">Digit</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="w/R2z;hW_x=.MBi=?W%K">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="Q62garCvO6A_GwjldzsJ" x="0" y="0">
+    <mutation xmlns="http://www.w3.org/1999/xhtml"/>
+    <field name="NAME">UTT | Money Management</field>
+    <statement name="STACK">
+      <block type="controls_if" id="0I6Z7qvt9YRYcjcIzY2y">
+        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+        <value name="IF0">
+          <block type="contract_check_result" id="KMo7Na6Ce-D6E0RREnQB">
+            <field name="CHECK_RESULT">win</field>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="variables_set" id="to.CMP-4gqSTA5BoRL5U">
+            <field name="VAR" id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</field>
+            <value name="VALUE">
+              <block type="math_number" id="AVL7KIha3whU_ahRzPfV">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="2EW7Ypl7SVGZAp7YfKSz">
+                <field name="VAR" id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</field>
+                <value name="DELTA">
+                  <shadow type="math_number" id="KX61wMtT7bwFYaILNHAo">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="math_number" id=":7TceGpiZygW9YxR5ll.">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="-8Q1If7My1zcHe9JTKgb">
+                    <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                    <value name="VALUE">
+                      <block type="math_arithmetic" id="tU_A-g.8Be-Uxx2kGJsp">
+                        <field name="OP">ADD</field>
+                        <value name="A">
+                          <shadow type="math_number" id="x1e7E6TshGdOoePS8i7q">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="variables_get" id="sXJX9cDLFIviZQWoJz63">
+                            <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <shadow type="math_number" id="dcRgKlbnJD2W570IVjla">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="read_details" id="EvXin02Ae.P8P-JnhLIt">
+                            <field name="DETAIL_INDEX">4</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="controls_if" id="Uqb-w3kmSWnzhP9znwON">
+                        <value name="IF0">
+                          <block type="logic_compare" id="UMxlIJfw7:Znzm_i4pHK">
+                            <field name="OP">EQ</field>
+                            <value name="A">
+                              <block type="variables_get" id="ClPpPf6aVsRfrBpI_pb6">
+                                <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="Up1dKyBtNRa3IGBRodUp">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="variables_set" id="vv493SxFH:LjSmdXpGiE">
+                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="erQ4s8qBZmzhrcIAnt2t">
+                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="controls_if" id="27U1Nue8c4jVtBGj8Rbi">
+                            <value name="IF0">
+                              <block type="logic_compare" id=".O1Zt8cNyARqoee6s:qu">
+                                <field name="OP">EQ</field>
+                                <value name="A">
+                                  <block type="variables_get" id=".th5q0:4szRtIBevUk09">
+                                    <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id="kY0BvuPuWn-neGGJgVu8">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="variables_set" id="eiZ8NJVNdCJQXt7A0-PG">
+                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                <value name="VALUE">
+                                  <block type="variables_get" id="E_18B59DP0gIEYGyESjP">
+                                    <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                            <next>
+                              <block type="controls_if" id="Yzk07FR:oEqqjGpGTP_l">
+                                <value name="IF0">
+                                  <block type="logic_compare" id="ShgOt371OXSo7uKmbjpB">
+                                    <field name="OP">EQ</field>
+                                    <value name="A">
+                                      <block type="variables_get" id=".cV89Iw.5T8d97vQxpx4">
+                                        <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="math_number" id="1ZQ2Th4PrmgfETBpbVCV">
+                                        <field name="NUM">2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="variables_set" id="lHkEnyIDed_.8-Ik2NjG">
+                                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                    <value name="VALUE">
+                                      <block type="math_arithmetic" id="BwIIh7KyBxCB-p_tTpmc">
+                                        <field name="OP">MINUS</field>
+                                        <value name="A">
+                                          <shadow type="math_number" id="4J7yeyI6QPZnsNN47Scv">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="variables_get" id="9TxtLgu227N5l_Pe8vOJ">
+                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <shadow type="math_number" id="xOO60gGn88gl.Z39iOvH">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="variables_get" id="DEP0eCcQHIlWINc8b0g9">
+                                            <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="controls_if" id="fc2fT2u:EFoz:H1ynqI8">
+                                    <value name="IF0">
+                                      <block type="logic_compare" id="CN03vDcOGDYV7CgnK6OA">
+                                        <field name="OP">EQ</field>
+                                        <value name="A">
+                                          <block type="variables_get" id="FD29RimjXxBPc8jJJHYt">
+                                            <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="math_number" id="yV1Ybm4SiHGJOnvcd7Yf">
+                                            <field name="NUM">3</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+                                      <block type="controls_if" id="_YF2:DzmfZ9Ir-m:cDuV">
+                                        <mutation xmlns="http://www.w3.org/1999/xhtml" else="1"/>
+                                        <value name="IF0">
+                                          <block type="logic_compare" id="JWzlQOzGXgYXYnnhYUGB">
+                                            <field name="OP">GTE</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="taK_SQ-RGwBoKl.3bQwJ">
+                                                <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="variables_get" id="oQHPJrtbt5jV7aX6ZWF.">
+                                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <statement name="DO0">
+                                          <block type="variables_set" id="mGMVoyl5S57F.1p2vWBT">
+                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                            <value name="VALUE">
+                                              <block type="variables_get" id="Eth:6gXuu4wXy7Bsx7hV">
+                                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="variables_set" id="V8Q5BTX5Sg7Ugh5Ap_fQ">
+                                                <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                                                <value name="VALUE">
+                                                  <block type="math_number" id="goWYm:_DrUom_fnMumgO">
+                                                    <field name="NUM">0</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </statement>
+                                        <statement name="ELSE">
+                                          <block type="variables_set" id="Z:ATyIScXZ6zGbXo9r.h">
+                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                            <value name="VALUE">
+                                              <block type="math_arithmetic" id="Jin2nyvxQLkPg8WIRw8E">
+                                                <field name="OP">ADD</field>
+                                                <value name="A">
+                                                  <shadow type="math_number" id="NHSXQHvtNhnK7oEoNF7h">
+                                                    <field name="NUM">1</field>
+                                                  </shadow>
+                                                  <block type="variables_get" id="5h:7RBfip_L0tHnQmTIq">
+                                                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <shadow type="math_number" id="f.pqD8161XhL1Qh5Lqos">
+                                                    <field name="NUM">1</field>
+                                                  </shadow>
+                                                  <block type="variables_get" id="QK93p:wvrdRpFPjinEfM">
+                                                    <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </statement>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="controls_if" id="UOL3kfB-SmhVGfF7qe82">
+                                        <value name="IF0">
+                                          <block type="logic_compare" id="Kgvq2aH1klNJ04yNuGiI">
+                                            <field name="OP">EQ</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="DwCDL1NZEPonVXS07rkp">
+                                                <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="math_number" id="LmDzENcF:pRRXioJ0x-K">
+                                                <field name="NUM">4</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <statement name="DO0">
+                                          <block type="math_change" id="gNL6cPpZzui6Kux8mOo0">
+                                            <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                            <value name="DELTA">
+                                              <shadow type="math_number" id="dV019Y29yln93DFMTf.i">
+                                                <field name="NUM">1</field>
+                                              </shadow>
+                                              <block type="math_number" id="mQ51sZPvA9:mp_3sFfM3">
+                                                <field name="NUM">1</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="controls_if" id="4kbMEtv3bPRPhJrmFJGk">
+                                                <value name="IF0">
+                                                  <block type="logic_compare" id="d2vrel.xAf0IBSI0rscn">
+                                                    <field name="OP">GT</field>
+                                                    <value name="A">
+                                                      <block type="variables_get" id="6.lPBPqy2qI0Dc:T-dpo">
+                                                        <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="math_number" id="4nB9lC4yjzhNJCpK95w6">
+                                                        <field name="NUM">3</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="variables_set" id="UAq:i77uJUwNV6P:qtHQ">
+                                                    <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                                    <value name="VALUE">
+                                                      <block type="math_number" id="xxHpePTALfPx_O_WhOYt">
+                                                        <field name="NUM">0</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </statement>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="controls_if" id="M-7LZdjgoJlCOouWQzz8">
+                                            <value name="IF0">
+                                              <block type="logic_compare" id="dMdNOoktZarc2H04Mgjd">
+                                                <field name="OP">EQ</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="yGAqFFkR72ektKWnC4RY">
+                                                    <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="math_number" id="EUXS4.JXa7c:xFRePdCg">
+                                                    <field name="NUM">5</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <statement name="DO0">
+                                              <block type="variables_set" id="3q7RjFeehVU7U5EKdvbq">
+                                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                <value name="VALUE">
+                                                  <block type="math_arithmetic" id="9BYuyt-nDR4B-A.ZC44Y">
+                                                    <field name="OP">MULTIPLY</field>
+                                                    <value name="A">
+                                                      <shadow type="math_number" id="2Y:xPS-ND2xHnDU-WINK">
+                                                        <field name="NUM">1</field>
+                                                      </shadow>
+                                                      <block type="variables_get" id="XUbqIjJH.mZk:lMPbPqg">
+                                                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <shadow type="math_number" id="qgEy.cXXtpEEYzxsZlJ6">
+                                                        <field name="NUM">1</field>
+                                                      </shadow>
+                                                      <block type="variables_get" id="WXFcrA1iCHJIpQiW0jow">
+                                                        <field name="VAR" id="HDNoxNm80XjAzqbxdyeZ">UTT | Martingale Multiplier</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="controls_if" id="vZpi4bipIrBHRc6qAIUr">
+                                                    <value name="IF0">
+                                                      <block type="logic_compare" id="SY8qX.bLvinLnqDsigzh">
+                                                        <field name="OP">GTE</field>
+                                                        <value name="A">
+                                                          <block type="variables_get" id="udAi59MszayFtaX-2L1v">
+                                                            <field name="VAR" id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <block type="math_number" id="eFxt2CzZiCvNYJE_ME-1">
+                                                            <field name="NUM">3</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <statement name="DO0">
+                                                      <block type="variables_set" id="p4VdyFLq2vHPXjY_xt3S">
+                                                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                        <value name="VALUE">
+                                                          <block type="variables_get" id="aP9xt278AZ6I1D2vk-Gv">
+                                                            <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="variables_set" id="m4FfFUR79TOlS38REmrz">
+                                                            <field name="VAR" id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="ZEYOnZXlkvgCQFIpNVuD">
+                                                            <field name="NUM">0</field>
+                                                            </block>
+                                                            </value>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </statement>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </statement>
+                                            <next>
+                                              <block type="controls_if" id="rGnB6EsR3Pe_GFI9A8CT">
+                                                <value name="IF0">
+                                                  <block type="logic_compare" id="J_1_whfie5eR48XguTb2">
+                                                    <field name="OP">EQ</field>
+                                                    <value name="A">
+                                                      <block type="variables_get" id="HZsOckCDcdGlKgqon:.H">
+                                                        <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="math_number" id="ax36QuHx2SOy0iu5WwFo">
+                                                        <field name="NUM">6</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="variables_set" id="pCzx3QnCig3MdFnD8Zxd">
+                                                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                    <value name="VALUE">
+                                                      <block type="math_arithmetic" id="5YWr4hqyfYpL_OGmCdQ8">
+                                                        <field name="OP">ADD</field>
+                                                        <value name="A">
+                                                          <shadow type="math_number" id="6h5C4NdaojIz33O3qH:A">
+                                                            <field name="NUM">1</field>
+                                                          </shadow>
+                                                          <block type="variables_get" id="XjpaESNUUsK:JkIi4ecT">
+                                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <shadow type="math_number" id="VZnyAR0I.qyJUq0VJTaJ">
+                                                            <field name="NUM">1</field>
+                                                          </shadow>
+                                                          <block type="variables_get" id="yW95FxHMmjizpjlJ4bbj">
+                                                            <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </statement>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set" id="2lxMQjt1gJ6JA.p_yY1f">
+            <field name="VAR" id="ksz2lfjcXtseREdW:sgM">UTT_win_streak</field>
+            <value name="VALUE">
+              <block type="math_number" id="r1M0YlPUelrmpvzZfepa">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+            <next>
+              <block type="math_change" id="l7gRqY0Dcuc2t1eEr1_a">
+                <field name="VAR" id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</field>
+                <value name="DELTA">
+                  <shadow type="math_number" id="MQ7jDNPxfQ9Rz1L6ztG.">
+                    <field name="NUM">1</field>
+                  </shadow>
+                  <block type="math_number" id="bxfvf4VgLVuacow2lewK">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set" id="2a8FlQMID_qzMaPPCePx">
+                    <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                    <value name="VALUE">
+                      <block type="math_arithmetic" id="Z6h_WJ-O_eaOmCou7K4E">
+                        <field name="OP">ADD</field>
+                        <value name="A">
+                          <shadow type="math_number" id="YfPdLL:A7Z:vU_C1vFFy">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="variables_get" id="On6TY-AGN:T_ndhpPnZl">
+                            <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <shadow type="math_number" id="ZVOHw3cKAEbc7tisn7-V">
+                            <field name="NUM">1</field>
+                          </shadow>
+                          <block type="read_details" id="mYFIX--AuND:B0JsIEfs">
+                            <field name="DETAIL_INDEX">4</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="controls_if" id="iDTYgws0SaRetB6XKe_C">
+                        <value name="IF0">
+                          <block type="logic_compare" id="LNxlenoNWNU5gYvyZLvD">
+                            <field name="OP">EQ</field>
+                            <value name="A">
+                              <block type="variables_get" id="qcgm932:avjGNvzF:PQM">
+                                <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="XjUR5VayZ7lAjKx5Ddnw">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="variables_set" id="s-bHFiJlVCtt2XgSxsq0">
+                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="sD1kYHXmN5MZK-go:kJK">
+                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="controls_if" id="Gr0U:9olnl.08rS.cbkt">
+                            <value name="IF0">
+                              <block type="logic_compare" id="6S9oFDnj1okWy1DfTXdk">
+                                <field name="OP">EQ</field>
+                                <value name="A">
+                                  <block type="variables_get" id="IPzJTyZrWBWUunX1a:uq">
+                                    <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id="YpniCiqiTlQ3QAu0Zmld">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="variables_set" id="Utt7SdTt0eX_99ZWNxOJ">
+                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                <value name="VALUE">
+                                  <block type="math_arithmetic" id="GzyqTan5eTWxUSEs2gJa">
+                                    <field name="OP">MULTIPLY</field>
+                                    <value name="A">
+                                      <shadow type="math_number" id="v0aD69Jg9K51b1mcx2o6">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="variables_get" id="To2k6o8bUhszyTNKYXfQ">
+                                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <shadow type="math_number" id="ly8bNuvOqLLh6Xh0QfMf">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="variables_get" id="BTlVN6PvT0tW4DCzSNIL">
+                                        <field name="VAR" id="HDNoxNm80XjAzqbxdyeZ">UTT | Martingale Multiplier</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                            <next>
+                              <block type="controls_if" id="hCP-c1gTu9PlktVX4qYx">
+                                <value name="IF0">
+                                  <block type="logic_compare" id="2Nhq6L5bI37-yVfytg-m">
+                                    <field name="OP">EQ</field>
+                                    <value name="A">
+                                      <block type="variables_get" id="A1UBOzB1XY:ZmXecnQms">
+                                        <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <block type="math_number" id="A_7mauXV76eAlOh3yF.L">
+                                        <field name="NUM">2</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <statement name="DO0">
+                                  <block type="variables_set" id="4EpIx7B9rVgAEtvS:y7z">
+                                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                    <value name="VALUE">
+                                      <block type="math_arithmetic" id="8ch3pQ_4rtrc9NKqrRzn">
+                                        <field name="OP">ADD</field>
+                                        <value name="A">
+                                          <shadow type="math_number" id="FVeYxfa4:zh34Pg60JKg">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="variables_get" id="2QKjVKMxtaglEF14xeHi">
+                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <shadow type="math_number" id="yZSwysQAoxP-7n904LZP">
+                                            <field name="NUM">1</field>
+                                          </shadow>
+                                          <block type="variables_get" id="PX_L29TcpZsH1Iq5Bn3J">
+                                            <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </statement>
+                                <next>
+                                  <block type="controls_if" id="JNRa9yy-emmxfbg0Qcn1">
+                                    <value name="IF0">
+                                      <block type="logic_compare" id="-ttaKRAf8IvxaNEMu6kv">
+                                        <field name="OP">EQ</field>
+                                        <value name="A">
+                                          <block type="variables_get" id="7EdzIUcmgVAkcN9zmi97">
+                                            <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                          </block>
+                                        </value>
+                                        <value name="B">
+                                          <block type="math_number" id="EqjHee7mreWg4_w5Yuvs">
+                                            <field name="NUM">4</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+                                      <block type="variables_set" id="q:BQXN7hKdfweZ5QR0_.">
+                                        <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="l_UmZ9oToF8we5QLR6mg">
+                                            <field name="NUM">0</field>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="controls_if" id="xgkXYNh_pvH.GuGb9VNi">
+                                        <value name="IF0">
+                                          <block type="logic_compare" id="vQiuKtBFYc0H5ff0zJAo">
+                                            <field name="OP">EQ</field>
+                                            <value name="A">
+                                              <block type="variables_get" id="fyv0FZ4XMYh8nIfSEgtg">
+                                                <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="math_number" id="YXzMHK0IKRcBUjAE-.On">
+                                                <field name="NUM">5</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <statement name="DO0">
+                                          <block type="variables_set" id="apML.:GoKdm0DGybkL_i">
+                                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                            <value name="VALUE">
+                                              <block type="variables_get" id="qQREDRCScEMZ:Fx_n:jb">
+                                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </statement>
+                                        <next>
+                                          <block type="controls_if" id="G.7ioo0o292s4ovnnh9w">
+                                            <value name="IF0">
+                                              <block type="logic_compare" id="ZD-bApg0R_U3TOX4p_jN">
+                                                <field name="OP">EQ</field>
+                                                <value name="A">
+                                                  <block type="variables_get" id="-.KycMeLy0wbJxf_Jppg">
+                                                    <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                                                  </block>
+                                                </value>
+                                                <value name="B">
+                                                  <block type="math_number" id="Cp8UWFmUAQU4zwcXsq_M">
+                                                    <field name="NUM">6</field>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <statement name="DO0">
+                                              <block type="variables_set" id="M8KbmL0iogJSKG-Y-txc">
+                                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                <value name="VALUE">
+                                                  <block type="math_arithmetic" id="ahwUSdbLiu-e8sHQk9yZ">
+                                                    <field name="OP">MINUS</field>
+                                                    <value name="A">
+                                                      <shadow type="math_number" id="p696n14jb1ZrX6CpVxGP">
+                                                        <field name="NUM">1</field>
+                                                      </shadow>
+                                                      <block type="variables_get" id="TuvNbnxsobeVlNYGOGLI">
+                                                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <shadow type="math_number" id="Hh7OaRCPXDbclpijuJL1">
+                                                        <field name="NUM">1</field>
+                                                      </shadow>
+                                                      <block type="variables_get" id="LIZHqSExFz1uxeeI8y7F">
+                                                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </statement>
+                                            <next>
+                                              <block type="controls_if" id="06Cxy.k1u_j70zihLgkE">
+                                                <value name="IF0">
+                                                  <block type="logic_compare" id="WMgWQLdJ8IB84VpaXY0p">
+                                                    <field name="OP">GTE</field>
+                                                    <value name="A">
+                                                      <block type="variables_get" id="u7DVz1bNPYxyXJw5H.B6">
+                                                        <field name="VAR" id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</field>
+                                                      </block>
+                                                    </value>
+                                                    <value name="B">
+                                                      <block type="variables_get" id="C:Ivu2990ZMk7baipKME">
+                                                        <field name="VAR" id="b.I--fuoPUuIO26LJnL_">UTT | Loss Streak Reset</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO0">
+                                                  <block type="variables_set" id="f7MeIcWMjn:XKNKUAFyo">
+                                                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                                    <value name="VALUE">
+                                                      <block type="variables_get" id="CDR3X3Cl.Z6aqN0__6h4">
+                                                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="variables_set" id="KAOfH-jTwGu342CJoV9s">
+                                                        <field name="VAR" id="6:ZzckT.eqQn1m3AQMN5">UTT_loss_streak</field>
+                                                        <value name="VALUE">
+                                                          <block type="math_number" id="ei2_:87nUPEk1OZbSFSa">
+                                                            <field name="NUM">0</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="variables_set" id="AGzQq:xBLsnsfG0zOtvg">
+                                                            <field name="VAR" id="oXAcNwh-YEnL:sXFaAu5">UTT_cycle_profit</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="giy:Etx1EJ1diMmL.A6M">
+                                                            <field name="NUM">0</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="variables_set" id="6xCMOi:MkuuUBxCxDtCj">
+                                                            <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                                            <value name="VALUE">
+                                                            <block type="math_number" id="0v7NJ-FaaFoI8d0s1YP5">
+                                                            <field name="NUM">0</field>
+                                                            </block>
+                                                            </value>
+                                                            <next>
+                                                            <block type="notify" id="KNBuBIG3SV8Pny3iS0oN">
+                                                            <field name="NOTIFICATION_TYPE">warn</field>
+                                                            <field name="NOTIFICATION_SOUND">silent</field>
+                                                            <value name="MESSAGE">
+                                                            <shadow type="text" id="97eGJpdWfSKxdTk_-W0u">
+                                                            <field name="TEXT"></field>
+                                                            </shadow>
+                                                            <block type="text" id="vVH_sQcsCcIq06Bo7Eyd">
+                                                            <field name="TEXT">UTT | Loss streak limit reached - stake reset to base</field>
+                                                            </block>
+                                                            </value>
+                                                            </block>
+                                                            </next>
+                                                            </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </statement>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+        <next>
+          <block type="controls_if" id="8geLoqH52s0FbbFYGe5A">
+            <value name="IF0">
+              <block type="logic_compare" id="Tv7TnFkw9kC0S1SCGdrn">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="narP7.aUB6eMerH_G9:p">
+                    <field name="VAR" id=".WF0JTR-EK:RNmMBN2O.">UTT | MM System (0-7)</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="6b.wpAwwqIEo0T3-OTA:">
+                    <field name="NUM">4</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="controls_if" id="PYQOiGFc0TLOdnetoSMQ">
+                <value name="IF0">
+                  <block type="logic_compare" id="rztfT72D7uIScwB-k_Q_">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="adGFrt.tniDZ.5fIDZeL">
+                        <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="QCPQmq8pOL6gkW1qZnX1">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="variables_set" id="9iec9WW:AZmE7rLL7fYq">
+                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="daX-q3qmzbg_TiDlEsEJ">
+                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="controls_if" id="0JIbpYILAofr4ApLnZ4I">
+                    <value name="IF0">
+                      <block type="logic_compare" id="VRYbjB4AY5kVwZ_t5ssB">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="variables_get" id="6qXJo1L_KvF9BFu.8f8S">
+                            <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_number" id="zspxIPwEjZU.fD_lts0G">
+                            <field name="NUM">1</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="szqbX4wP3Q7YWmXJEOzs">
+                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                        <value name="VALUE">
+                          <block type="math_arithmetic" id="iU2u.P:hhWTNcV9auT0C">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                              <shadow type="math_number" id="lc5MX.rtQ4NzBwxm.bP3">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="variables_get" id="Ul91pkUwp.HRxdzlpPkg">
+                                <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <shadow type="math_number" id="OUW7pnIwQm5hmANIMLvI">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="math_number" id="BvglGHdE.-FV5DuM0Icq">
+                                <field name="NUM">3</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="controls_if" id="vnxcPBRkcHbTmHQt4aps">
+                        <value name="IF0">
+                          <block type="logic_compare" id="ADcqIZcGTqq2Ut-ttyYD">
+                            <field name="OP">EQ</field>
+                            <value name="A">
+                              <block type="variables_get" id="J:TfWMBvhkhN4k:QJ8fM">
+                                <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="hPfT_vDd-E7hZMcqEtD2">
+                                <field name="NUM">2</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="variables_set" id="fqDvVo:kFVkNh-5NEnJC">
+                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                            <value name="VALUE">
+                              <block type="math_arithmetic" id="QgNoDDUhC66f.R:uejwx">
+                                <field name="OP">MULTIPLY</field>
+                                <value name="A">
+                                  <shadow type="math_number" id="r0Nyi5nN4uafadsg2joP">
+                                    <field name="NUM">1</field>
+                                  </shadow>
+                                  <block type="variables_get" id="DalWKiPdf0swd6FTHddq">
+                                    <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <shadow type="math_number" id="LyLwz5wFeM951abDSR4x">
+                                    <field name="NUM">1</field>
+                                  </shadow>
+                                  <block type="math_number" id="PXawEX-zT53bau_kHHho">
+                                    <field name="NUM">2</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <next>
+                          <block type="controls_if" id="iL:e64pA17OW7bHAgWZL">
+                            <value name="IF0">
+                              <block type="logic_compare" id=":qukWGkQs4BdHHSqV.92">
+                                <field name="OP">EQ</field>
+                                <value name="A">
+                                  <block type="variables_get" id="B20ATkEbePenpBDkna8k">
+                                    <field name="VAR" id="9PGP7.JTAWgh:Q-qxKE3">UTT_seq_index</field>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_number" id="2mpN8a4sbBXdGV:aZTBS">
+                                    <field name="NUM">3</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <statement name="DO0">
+                              <block type="variables_set" id="AbkDHr44xuvYb-SUe0VX">
+                                <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                <value name="VALUE">
+                                  <block type="math_arithmetic" id="5jUzldSzaN3aiH7H1Bo7">
+                                    <field name="OP">MULTIPLY</field>
+                                    <value name="A">
+                                      <shadow type="math_number" id="HTCjQ:sJU8gC.zNg6giV">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="variables_get" id="eX2HyOYRf:JPwk0tSFZ.">
+                                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <shadow type="math_number" id="Lceu5:USycIRvj9dyXS1">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="math_number" id="tqXEhQxBoUGESBJwVmEP">
+                                        <field name="NUM">6</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </statement>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <next>
+              <block type="controls_if" id="TuqXQ2aMVhKq6ychnAlX">
+                <value name="IF0">
+                  <block type="logic_compare" id="s5YdCnzRfSZMy1FcEH7M">
+                    <field name="OP">LT</field>
+                    <value name="A">
+                      <block type="variables_get" id="8GTnR23l:.jUEbba-Xan">
+                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="variables_get" id="feg:VWTn1._2WofZQUcS">
+                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="variables_set" id="lPqyoTjRmJ88AR07.ppr">
+                    <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="o1zXDfX4czu7tWHCMS1C">
+                        <field name="VAR" id="Xc4dkEk:OuuhjQnbtGyq">UTT | Base Stake</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="controls_if" id="dy4KHmia-tiAm6E:Jp_m">
+                    <value name="IF0">
+                      <block type="logic_compare" id="msmAoAuhLuRYCf42oIAY">
+                        <field name="OP">GT</field>
+                        <value name="A">
+                          <block type="variables_get" id="EeK_tZCAmkOigvtHKAH4">
+                            <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="variables_get" id="a_5pTXO3Syz-xGwGGA7T">
+                            <field name="VAR" id="ORMtlwdLFkRebGl5Yw_y">UTT | Max Stake</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="AiNYXZ8OZiXUtQISSQu5">
+                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                        <value name="VALUE">
+                          <block type="variables_get" id="lhANpFu4wrR-cXds49aB">
+                            <field name="VAR" id="ORMtlwdLFkRebGl5Yw_y">UTT | Max Stake</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="variables_set" id="_qUNLocb38R7xQTaNqyy">
+                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                        <value name="VALUE">
+                          <block type="math_arithmetic" id="FyIWnyeVOeEGuA_5MPkI">
+                            <field name="OP">DIVIDE</field>
+                            <value name="A">
+                              <shadow type="math_number" id="eUmgEPfitM2nJogsMxQi">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="math_round" id="URv1WdQj3KX1dtk7ijNa">
+                                <field name="OP">ROUND</field>
+                                <value name="NUM">
+                                  <shadow type="math_number" id="tWRByOpA.bpAj:TD-I95">
+                                    <field name="NUM">3.1</field>
+                                  </shadow>
+                                  <block type="math_arithmetic" id="PfdTFSHV_FwgeDq_GX1F">
+                                    <field name="OP">MULTIPLY</field>
+                                    <value name="A">
+                                      <shadow type="math_number" id="iMDVPdfoUlWZOqIcreNM">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="variables_get" id="P0WKEqvP58q9lehY1BLR">
+                                        <field name="VAR" id="OptWC0M3a.bJ--DMC3dB">UTT_mm_stake</field>
+                                      </block>
+                                    </value>
+                                    <value name="B">
+                                      <shadow type="math_number" id="FF7hTKnwZCf87Wh:mmKH">
+                                        <field name="NUM">1</field>
+                                      </shadow>
+                                      <block type="math_number" id="uYxCh0UfruvTYhfpQp8B">
+                                        <field name="NUM">100</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <shadow type="math_number" id="_43EMbYohrrVfxQcPUKK">
+                                <field name="NUM">1</field>
+                              </shadow>
+                              <block type="math_number" id="KIg6-qJE.dkopuqVm2QB">
+                                <field name="NUM">100</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

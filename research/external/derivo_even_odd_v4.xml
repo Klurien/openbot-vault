@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Derivo Club - Even/Odd Trend Bot v4.0
+  Market: Volatility 10 Index (R_10) - 1 Tick
+  Strategy: Trend-following Even/Odd with Martingale (max 15)
+  Join: https://t.me/derivoclub
+-->
+<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
+
+  <variables>
+    <variable type="" id="v_stake">stake</variable>
+    <variable type="" id="v_init_stake">initial_stake</variable>
+    <variable type="" id="v_mult">martingale_multiplier</variable>
+    <variable type="" id="v_level">martingale_level</variable>
+    <variable type="" id="v_tp">take_profit</variable>
+    <variable type="" id="v_sl">stop_loss</variable>
+    <variable type="" id="v_even">even_count</variable>
+    <variable type="" id="v_odd">odd_count</variable>
+    <variable type="" id="v_type">trade_type</variable>
+    <variable type="" id="v_tcount">tick_count</variable>
+  </variables>
+
+  <!-- ============================================================ -->
+  <!-- BLOCK 1: MAIN TRADE BLOCK                                     -->
+  <!-- ============================================================ -->
+  <block type="trade" id="trade" x="0" y="0">
+    <field name="MARKET_LIST">synthetic_index</field>
+    <field name="SUBMARKET_LIST">random_index</field>
+    <field name="SYMBOL_LIST">R_10</field>
+    <field name="TRADETYPECAT_LIST">digits</field>
+    <field name="TRADETYPE_LIST">evenodd</field>
+    <field name="TYPE_LIST">both</field>
+    <field name="CANDLEINTERVAL_LIST">60</field>
+    <field name="TIME_MACHINE_ENABLED">FALSE</field>
+    <field name="RESTARTONERROR">TRUE</field>
+
+    <statement name="INITIALIZATION">
+      <block type="text_print" id="init_brand">
+        <value name="TEXT">
+          <shadow type="text" id="t_brand_s">
+            <field name="TEXT">🤖 Derivo Club - Even/Odd Trend Bot STARTED | https://t.me/derivoclub</field>
+          </shadow>
+        </value>
+        <next>
+          <block type="variables_set" id="i1">
+            <field name="VAR" id="v_stake" variabletype="">stake</field>
+            <value name="VALUE">
+              <block type="math_number" id="n_s"><field name="NUM">0.35</field></block>
+            </value>
+            <next>
+              <block type="variables_set" id="i2">
+                <field name="VAR" id="v_init_stake" variabletype="">initial_stake</field>
+                <value name="VALUE">
+                  <block type="math_number" id="n_is"><field name="NUM">0.35</field></block>
+                </value>
+                <next>
+                  <block type="variables_set" id="i3">
+                    <field name="VAR" id="v_mult" variabletype="">martingale_multiplier</field>
+                    <value name="VALUE">
+                      <block type="math_number" id="n_m"><field name="NUM">2.1</field></block>
+                    </value>
+                    <next>
+                      <block type="variables_set" id="i4">
+                        <field name="VAR" id="v_level" variabletype="">martingale_level</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="n_l"><field name="NUM">0</field></block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="i5">
+                            <field name="VAR" id="v_tp" variabletype="">take_profit</field>
+                            <value name="VALUE">
+                              <block type="math_number" id="n_tp"><field name="NUM">10</field></block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="i6">
+                                <field name="VAR" id="v_sl" variabletype="">stop_loss</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="n_sl"><field name="NUM">5</field></block>
+                                </value>
+                                <next>
+                                  <block type="variables_set" id="i7">
+                                    <field name="VAR" id="v_even" variabletype="">even_count</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="n_e"><field name="NUM">0</field></block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set" id="i8">
+                                        <field name="VAR" id="v_odd" variabletype="">odd_count</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="n_o"><field name="NUM">0</field></block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set" id="i9">
+                                            <field name="VAR" id="v_tcount" variabletype="">tick_count</field>
+                                            <value name="VALUE">
+                                              <block type="math_number" id="n_tc"><field name="NUM">0</field></block>
+                                            </value>
+                                            <next>
+                                              <block type="variables_set" id="i10">
+                                                <field name="VAR" id="v_type" variabletype="">trade_type</field>
+                                                <value name="VALUE">
+                                                  <block type="text" id="t_default"><field name="TEXT">DIGITEVEN</field></block>
+                                                </value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+
+    <statement name="SUBMARKET">
+      <block type="tradeOptions" id="trade_opts">
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <value name="DURATION">
+          <block type="math_number" id="n_dur"><field name="NUM">1</field></block>
+        </value>
+        <value name="AMOUNT">
+          <block type="variables_get" id="get_stake_opts">
+            <field name="VAR" id="v_stake" variabletype="">stake</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+
+  <!-- ============================================================ -->
+  <!-- BLOCK 2: BEFORE PURCHASE - Analysis + Purchase               -->
+  <!-- ============================================================ -->
+  <block type="before_purchase" id="strategy" x="0" y="500">
+    <statement name="BEFOREPURCHASE_STACK">
+
+      <!-- Determine trade direction from even/odd trend -->
+      <block type="controls_if" id="if_direction">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_compare" id="lc_dir">
+            <field name="OP">GTE</field>
+            <value name="A">
+              <block type="variables_get" id="g_e1">
+                <field name="VAR" id="v_even" variabletype="">even_count</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="variables_get" id="g_o1">
+                <field name="VAR" id="v_odd" variabletype="">odd_count</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="variables_set" id="set_even_type">
+            <field name="VAR" id="v_type" variabletype="">trade_type</field>
+            <value name="VALUE">
+              <block type="text" id="t_de"><field name="TEXT">DIGITEVEN</field></block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set" id="set_odd_type">
+            <field name="VAR" id="v_type" variabletype="">trade_type</field>
+            <value name="VALUE">
+              <block type="text" id="t_do"><field name="TEXT">DIGITODD</field></block>
+            </value>
+          </block>
+        </statement>
+        <next>
+
+          <!-- Show live analysis -->
+          <block type="notify" id="notify_analysis">
+            <field name="NOTIFICATION_TYPE">info</field>
+            <field name="NOTIFICATION_SOUND">silent</field>
+            <value name="MESSAGE">
+              <block type="text_join" id="tj_anal">
+                <mutation items="7"></mutation>
+                <value name="ADD0"><block type="text" id="ta_0"><field name="TEXT">📊 Even: </field></block></value>
+                <value name="ADD1"><block type="variables_get" id="ga_e"><field name="VAR" id="v_even" variabletype="">even_count</field></block></value>
+                <value name="ADD2"><block type="text" id="ta_2"><field name="TEXT"> | Odd: </field></block></value>
+                <value name="ADD3"><block type="variables_get" id="ga_o"><field name="VAR" id="v_odd" variabletype="">odd_count</field></block></value>
+                <value name="ADD4"><block type="text" id="ta_4"><field name="TEXT"> | Signal: </field></block></value>
+                <value name="ADD5"><block type="variables_get" id="ga_t"><field name="VAR" id="v_type" variabletype="">trade_type</field></block></value>
+                <value name="ADD6"><block type="text" id="ta_6"><field name="TEXT"> | 🤖 Derivo Club</field></block></value>
+              </block>
+            </value>
+            <next>
+
+              <!-- Conditional purchase -->
+              <block type="controls_if" id="if_buy">
+                <mutation else="1"></mutation>
+                <value name="IF0">
+                  <block type="logic_compare" id="lc_buy">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="variables_get" id="g_type_buy">
+                        <field name="VAR" id="v_type" variabletype="">trade_type</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="t_buy_even"><field name="TEXT">DIGITEVEN</field></block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="purchase" id="buy_even">
+                    <field name="PURCHASE_LIST">DIGITEVEN</field>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="purchase" id="buy_odd">
+                    <field name="PURCHASE_LIST">DIGITODD</field>
+                  </block>
+                </statement>
+              </block>
+
+            </next>
+          </block>
+
+        </next>
+      </block>
+
+    </statement>
+  </block>
+
+  <!-- ============================================================ -->
+  <!-- BLOCK 3: AFTER PURCHASE                                       -->
+  <!-- All blocks are properly chained with <next>                   -->
+  <!-- TP/SL uses nested if/else (no elseif) for reliability        -->
+  <!-- ============================================================ -->
+  <block type="after_purchase" id="finish" x="0" y="1000">
+    <statement name="AFTERPURCHASE_STACK">
+
+      <!-- WIN / LOSS handling -->
+      <block type="controls_if" id="if_result">
+        <mutation else="1"></mutation>
+        <value name="IF0">
+          <block type="contract_check_result" id="ccr_win">
+            <field name="CHECK_RESULT">win</field>
+          </block>
+        </value>
+
+        <!-- ========== WIN ========== -->
+        <statement name="DO0">
+
+          <!-- Update even/odd count from win result -->
+          <block type="controls_if" id="if_win_type">
+            <mutation else="1"></mutation>
+            <value name="IF0">
+              <block type="logic_compare" id="lc_win_type">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="g_wt1">
+                    <field name="VAR" id="v_type" variabletype="">trade_type</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="text" id="t_wt_even"><field name="TEXT">DIGITEVEN</field></block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="variables_set" id="win_inc_even">
+                <field name="VAR" id="v_even" variabletype="">even_count</field>
+                <value name="VALUE">
+                  <block type="math_arithmetic" id="ma_we">
+                    <field name="OP">ADD</field>
+                    <value name="A"><block type="variables_get" id="g_we1"><field name="VAR" id="v_even" variabletype="">even_count</field></block></value>
+                    <value name="B"><block type="math_number" id="n_1b"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="variables_set" id="win_inc_odd">
+                <field name="VAR" id="v_odd" variabletype="">odd_count</field>
+                <value name="VALUE">
+                  <block type="math_arithmetic" id="ma_wo">
+                    <field name="OP">ADD</field>
+                    <value name="A"><block type="variables_get" id="g_wo1"><field name="VAR" id="v_odd" variabletype="">odd_count</field></block></value>
+                    <value name="B"><block type="math_number" id="n_1c"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <!-- WIN notification — chained via <next> -->
+              <block type="notify" id="notify_win">
+                <field name="NOTIFICATION_TYPE">success</field>
+                <field name="NOTIFICATION_SOUND">silent</field>
+                <value name="MESSAGE">
+                  <block type="text_join" id="tj_win">
+                    <mutation items="4"></mutation>
+                    <value name="ADD0"><block type="text" id="tw_0"><field name="TEXT">✅ WIN! +$</field></block></value>
+                    <value name="ADD1"><block type="read_details" id="rd_win"><field name="DETAIL_INDEX">4</field></block></value>
+                    <value name="ADD2"><block type="text" id="tw_2"><field name="TEXT"> | Total: $</field></block></value>
+                    <value name="ADD3"><block type="total_profit" id="tp_win_disp"></block></value>
+                  </block>
+                </value>
+                <next>
+                  <!-- Reset stake to initial -->
+                  <block type="variables_set" id="win_reset_s">
+                    <field name="VAR" id="v_stake" variabletype="">stake</field>
+                    <value name="VALUE">
+                      <block type="variables_get" id="g_is1"><field name="VAR" id="v_init_stake" variabletype="">initial_stake</field></block>
+                    </value>
+                    <next>
+                      <!-- Reset martingale level to 0 -->
+                      <block type="variables_set" id="win_reset_l">
+                        <field name="VAR" id="v_level" variabletype="">martingale_level</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="n_0e"><field name="NUM">0</field></block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+
+        </statement>
+
+        <!-- ========== LOSS ========== -->
+        <statement name="ELSE">
+
+          <!-- Update even/odd count from loss result -->
+          <block type="controls_if" id="if_loss_type">
+            <mutation else="1"></mutation>
+            <value name="IF0">
+              <block type="logic_compare" id="lc_loss_type">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="variables_get" id="g_lt1">
+                    <field name="VAR" id="v_type" variabletype="">trade_type</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="text" id="t_lt_even"><field name="TEXT">DIGITEVEN</field></block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <!-- Lost EVEN → digit was ODD -->
+              <block type="variables_set" id="loss_inc_odd">
+                <field name="VAR" id="v_odd" variabletype="">odd_count</field>
+                <value name="VALUE">
+                  <block type="math_arithmetic" id="ma_lo">
+                    <field name="OP">ADD</field>
+                    <value name="A"><block type="variables_get" id="g_lo1"><field name="VAR" id="v_odd" variabletype="">odd_count</field></block></value>
+                    <value name="B"><block type="math_number" id="n_1d"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <!-- Lost ODD → digit was EVEN -->
+              <block type="variables_set" id="loss_inc_even">
+                <field name="VAR" id="v_even" variabletype="">even_count</field>
+                <value name="VALUE">
+                  <block type="math_arithmetic" id="ma_le">
+                    <field name="OP">ADD</field>
+                    <value name="A"><block type="variables_get" id="g_le1"><field name="VAR" id="v_even" variabletype="">even_count</field></block></value>
+                    <value name="B"><block type="math_number" id="n_1e"><field name="NUM">1</field></block></value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <!-- LOSS notification — chained via <next> -->
+              <block type="notify" id="notify_loss">
+                <field name="NOTIFICATION_TYPE">warn</field>
+                <field name="NOTIFICATION_SOUND">silent</field>
+                <value name="MESSAGE">
+                  <block type="text_join" id="tj_loss">
+                    <mutation items="6"></mutation>
+                    <value name="ADD0"><block type="text" id="tl_0"><field name="TEXT">❌ LOSS -$</field></block></value>
+                    <value name="ADD1">
+                      <block type="math_single" id="abs_loss">
+                        <field name="OP">ABS</field>
+                        <value name="NUM">
+                          <shadow type="math_number" id="abs_shadow"><field name="NUM">9</field></shadow>
+                          <block type="read_details" id="rd_loss"><field name="DETAIL_INDEX">4</field></block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="ADD2"><block type="text" id="tl_2"><field name="TEXT"> | Martingale: </field></block></value>
+                    <value name="ADD3"><block type="variables_get" id="gl_3"><field name="VAR" id="v_level" variabletype="">martingale_level</field></block></value>
+                    <value name="ADD4"><block type="text" id="tl_4"><field name="TEXT">/15 | Total: $</field></block></value>
+                    <value name="ADD5"><block type="total_profit" id="tp_loss_disp"></block></value>
+                  </block>
+                </value>
+                <next>
+                  <!-- Martingale gate — chained via <next> -->
+                  <block type="controls_if" id="if_martin">
+                    <mutation else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare" id="lc_martin">
+                        <field name="OP">LT</field>
+                        <value name="A"><block type="variables_get" id="g_lv1"><field name="VAR" id="v_level" variabletype="">martingale_level</field></block></value>
+                        <value name="B"><block type="math_number" id="n_15"><field name="NUM">15</field></block></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="variables_set" id="martin_stake">
+                        <field name="VAR" id="v_stake" variabletype="">stake</field>
+                        <value name="VALUE">
+                          <block type="math_arithmetic" id="ma_ms">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A"><block type="variables_get" id="g_s1"><field name="VAR" id="v_stake" variabletype="">stake</field></block></value>
+                            <value name="B"><block type="variables_get" id="g_mu1"><field name="VAR" id="v_mult" variabletype="">martingale_multiplier</field></block></value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="martin_inc">
+                            <field name="VAR" id="v_level" variabletype="">martingale_level</field>
+                            <value name="VALUE">
+                              <block type="math_arithmetic" id="ma_ml">
+                                <field name="OP">ADD</field>
+                                <value name="A"><block type="variables_get" id="g_lv2"><field name="VAR" id="v_level" variabletype="">martingale_level</field></block></value>
+                                <value name="B"><block type="math_number" id="n_1f"><field name="NUM">1</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+                      <!-- Max martingale hit: notify then reset -->
+                      <block type="notify" id="notify_max_m">
+                        <field name="NOTIFICATION_TYPE">error</field>
+                        <field name="NOTIFICATION_SOUND">silent</field>
+                        <value name="MESSAGE">
+                          <block type="text_join" id="tj_max_m">
+                            <mutation items="3"></mutation>
+                            <value name="ADD0"><block type="text" id="tmm_0"><field name="TEXT">⚠️ Max Martingale (15) hit! Resetting to $</field></block></value>
+                            <value name="ADD1"><block type="variables_get" id="g_is_d"><field name="VAR" id="v_init_stake" variabletype="">initial_stake</field></block></value>
+                            <value name="ADD2"><block type="text" id="tmm_2"><field name="TEXT"> | 🤖 Derivo Club</field></block></value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="variables_set" id="max_m_stake">
+                            <field name="VAR" id="v_stake" variabletype="">stake</field>
+                            <value name="VALUE">
+                              <block type="variables_get" id="g_is2"><field name="VAR" id="v_init_stake" variabletype="">initial_stake</field></block>
+                            </value>
+                            <next>
+                              <block type="variables_set" id="max_m_level">
+                                <field name="VAR" id="v_level" variabletype="">martingale_level</field>
+                                <value name="VALUE">
+                                  <block type="math_number" id="n_0f"><field name="NUM">0</field></block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+
+        </statement>
+
+        <!-- After win/loss handling: increment counter then check TP/SL -->
+        <next>
+
+          <!-- Increment trade counter -->
+          <block type="variables_set" id="ap_tc">
+            <field name="VAR" id="v_tcount" variabletype="">tick_count</field>
+            <value name="VALUE">
+              <block type="math_arithmetic" id="ma_tc">
+                <field name="OP">ADD</field>
+                <value name="A"><block type="variables_get" id="g_tc1"><field name="VAR" id="v_tcount" variabletype="">tick_count</field></block></value>
+                <value name="B"><block type="math_number" id="n_1a"><field name="NUM">1</field></block></value>
+              </block>
+            </value>
+            <next>
+
+              <!-- Reset analysis window every 20 trades -->
+              <block type="controls_if" id="if_reset_win">
+                <value name="IF0">
+                  <block type="logic_compare" id="lc_reset">
+                    <field name="OP">GTE</field>
+                    <value name="A"><block type="variables_get" id="g_tc2"><field name="VAR" id="v_tcount" variabletype="">tick_count</field></block></value>
+                    <value name="B"><block type="math_number" id="n_20"><field name="NUM">20</field></block></value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="variables_set" id="r_tc">
+                    <field name="VAR" id="v_tcount" variabletype="">tick_count</field>
+                    <value name="VALUE"><block type="math_number" id="n_0b"><field name="NUM">0</field></block></value>
+                    <next>
+                      <block type="variables_set" id="r_even">
+                        <field name="VAR" id="v_even" variabletype="">even_count</field>
+                        <value name="VALUE"><block type="math_number" id="n_0c"><field name="NUM">0</field></block></value>
+                        <next>
+                          <block type="variables_set" id="r_odd">
+                            <field name="VAR" id="v_odd" variabletype="">odd_count</field>
+                            <value name="VALUE"><block type="math_number" id="n_0d"><field name="NUM">0</field></block></value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <next>
+
+                  <!-- TAKE PROFIT check -->
+                  <block type="controls_if" id="if_tp_check">
+                    <mutation else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare" id="lc_tp">
+                        <field name="OP">GTE</field>
+                        <value name="A"><block type="total_profit" id="tp_check1"></block></value>
+                        <value name="B"><block type="variables_get" id="g_tp1"><field name="VAR" id="v_tp" variabletype="">take_profit</field></block></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <!-- TP hit: notify and stop (no trade_again) -->
+                      <block type="notify" id="notify_tp_hit">
+                        <field name="NOTIFICATION_TYPE">success</field>
+                        <field name="NOTIFICATION_SOUND">silent</field>
+                        <value name="MESSAGE">
+                          <block type="text_join" id="tj_tp">
+                            <mutation items="3"></mutation>
+                            <value name="ADD0"><block type="text" id="ttp_0"><field name="TEXT">🎉 TAKE PROFIT REACHED! Total: $</field></block></value>
+                            <value name="ADD1"><block type="total_profit" id="tp_final"></block></value>
+                            <value name="ADD2"><block type="text" id="ttp_2"><field name="TEXT"> | 🤖 Derivo Club: https://t.me/derivoclub</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+
+                      <!-- STOP LOSS check (nested inside TP else) -->
+                      <block type="controls_if" id="if_sl_check">
+                        <mutation else="1"></mutation>
+                        <value name="IF0">
+                          <block type="logic_compare" id="lc_sl">
+                            <field name="OP">LTE</field>
+                            <value name="A"><block type="total_profit" id="tp_check2"></block></value>
+                            <value name="B">
+                              <block type="math_arithmetic" id="ma_neg_sl">
+                                <field name="OP">MULTIPLY</field>
+                                <value name="A"><block type="variables_get" id="g_sl1"><field name="VAR" id="v_sl" variabletype="">stop_loss</field></block></value>
+                                <value name="B"><block type="math_number" id="n_neg1"><field name="NUM">-1</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <!-- SL hit: notify and stop (no trade_again) -->
+                          <block type="notify" id="notify_sl_hit">
+                            <field name="NOTIFICATION_TYPE">error</field>
+                            <field name="NOTIFICATION_SOUND">silent</field>
+                            <value name="MESSAGE">
+                              <block type="text_join" id="tj_sl">
+                                <mutation items="3"></mutation>
+                                <value name="ADD0"><block type="text" id="tsl_0"><field name="TEXT">🛑 STOP LOSS HIT! Total: $</field></block></value>
+                                <value name="ADD1"><block type="total_profit" id="tp_sl_final"></block></value>
+                                <value name="ADD2"><block type="text" id="tsl_2"><field name="TEXT"> | 🤖 Derivo Club: https://t.me/derivoclub</field></block></value>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <statement name="ELSE">
+                          <!-- Neither TP nor SL: CONTINUE TRADING -->
+                          <block type="trade_again" id="keep_trading"></block>
+                        </statement>
+                      </block>
+
+                    </statement>
+                  </block>
+
+                </next>
+              </block>
+
+            </next>
+          </block>
+
+        </next>
+      </block>
+
+    </statement>
+  </block>
+
+</xml>

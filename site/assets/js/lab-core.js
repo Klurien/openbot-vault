@@ -35,7 +35,7 @@ export const SYMBOLS = [
   { code: 'RDBEAR', name: 'Bear Market Index', short: 'Bear' },
 ];
 
-export const DURATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15]; // ticks
+export const DURATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25]; // ticks
 export const STAKES = [0.35, 0.5, 0.75, 1, 2, 3, 5, 10, 20, 50, 100, 200]; // USD
 export const TAKE_PROFITS = [1, 2, 5, 10, 20, 50, 100, 200]; // USD
 export const STOP_LOSSES = [5, 10, 20, 50, 100, 200, 500, 1000]; // USD
@@ -120,7 +120,7 @@ export const FAMILY_BY_CODE = Object.fromEntries(FAMILIES.map((f) => [f.code, f]
 export const FAMILY_BY_KEY = Object.fromEntries(FAMILIES.map((f) => [f.key, f]));
 export const PER_FAMILY = 250000;
 export const TARGET_PER_FAMILY = PER_FAMILY;
-export const TOTAL = 944144; // actual built: EO 222072 + RF 222072 + OU 250000 + MD 250000
+export const TOTAL = 1000000; // 4 families x 250000
 export const RECORD_LENGTH = 8;
 
 /* ------------------------------------------------------------------ */

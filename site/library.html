@@ -21,18 +21,16 @@
     <p>OpenBot Vault · Not affiliated with Deriv. 3,458 community bots · <a href="sources.html">Sources</a></p>
   </footer>
   <script type="module">
-  import { json } from './assets/js/site-core.js';
-  import { qs, qsa, ce, renderBusy } from './assets/js/site-core.js';
+  import { json, qs, qsa, ce, renderBusy } from './assets/js/site-core.js';
+  import { buildIndex, search as searchFn } from './assets/js/search.js';
 
   // Load community bots from stats/community data
-  const bots = await json('data/community.json').then(d=>d.bots||[]);
-  // Build simple index
-  const families = {E:'evenodd',R:'risefall',O:'overunder',M:'matchesdiffers'};
+  const data = await json('data/community.json');
+  const bots = data.bots || [];
+  const index = buildIndex(bots);
 
   function renderBot(b,i){
-    const url = b.url.split('/').slice(-1)[0] // simple id-like bit
-    const famName = {E:'Even/Odd',R:'Rise/Fall',O:'Over/Under',M:'Matches/Differs'}[b.family]||b.family
-    const grade = b.grade||'C'
+    const grade = b.grade||'C';
     return `
       <div class="card" style="padding:.8rem;margin:.4rem 0" data-id="${b.id}" data-family="${b.family}" data-symbol="${b.symbol||''}">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
@@ -47,12 +45,7 @@
 
   function filterBots(q){
     if(!q||q.trim()==='') return bots.length
-    const ql=q.toLowerCase()
-    return bots.filter(b=>
-      (b.name||'').toLowerCase().includes(ql) ||
-      (b.symbol||'').toLowerCase().includes(ql) ||
-      (b.family||'').toLowerCase().includes(ql)
-    ).length
+    return searchFn(index, q.trim()).length
   }
 
   function renderList(filtered){
@@ -60,12 +53,10 @@
     container.innerHTML=''
     if(filtered.length===0){container.innerHTML='<p class="muted">No bots match your query.</p>';return}
     const pageSize=20, total=filtered.length, nPages=Math.ceil(total/pageSize)
-    // render first page
     const start=0, end=Math.min(pageSize,total)
     for(let i=start;i<end;i++){
       container.insertAdjacentHTML('beforeend', renderBot(filtered[i],i))
     }
-    // simple pagination
     const pag=document.getElementById('pagination')
     pag.innerHTML=''
     for(let p=1;p<=nPages;p++){
@@ -76,7 +67,7 @@
         const ps=(p-1)*pageSize, pe=Math.min(p*pageSize,total)
         container.innerHTML=''
         for(let i=ps;i<pe;i++) container.insertAdjacentHTML('beforeend',renderBot(filtered[i],i))
-      })
+      )
       pag.appendChild(btn)
     }
   }

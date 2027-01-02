@@ -1,0 +1,288 @@
+<xml xmlns="https://developers.google.com/blockly/xml" is_dbot="true" collection="false">
+  <variables>
+    <variable type="" id="s">stake</variable>
+    <variable type="" id="sa">stake awal</variable>
+    <variable type="" id="m">Martingale</variable>
+    <variable type="" id="seq">sequence</variable>
+    <variable type="" id="idx">index</variable>
+    <variable type="" id="pred">pred</variable>
+    <variable type="" id="tgt">target</variable>
+    <variable type="" id="lost">lost</variable>
+    <variable type="" id="mode">mode</variable>
+    <variable type="" id="svidx">svidx</variable>
+    <variable type="" id="t1">T1</variable>
+    <variable type="" id="txt">text</variable>
+  </variables>
+
+  <block type="trade_definition" id="trade_def" x="0" y="0">
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_definition_market" id="m1" deletable="false" movable="false">
+        <field name="MARKET_LIST">synthetic_indices</field>
+        <field name="SUBMARKET_LIST">continuous_indices</field>
+        <field name="SYMBOL_LIST">1HZ100V</field>
+        <next>
+          <block type="trade_definition_tradetype" id="m2" deletable="false" movable="false">
+            <field name="TRADETYPECAT_LIST">digits</field>
+            <field name="TRADETYPE_LIST">matches_differs</field>
+            <next>
+              <block type="trade_definition_contracttype" id="m3" deletable="false" movable="false">
+                <field name="TYPE_LIST">differs</field>
+                <next>
+                  <block type="trade_definition_candleinterval" id="m4" deletable="false" movable="false">
+                    <field name="CANDLEINTERVAL_LIST">60</field>
+                    <next>
+                      <block type="trade_definition_restartbuysell" id="m5" deletable="false" movable="false">
+                        <field name="TIME_MACHINE_ENABLED">FALSE</field>
+                        <next>
+                          <block type="trade_definition_restartonerror" id="m6" deletable="false" movable="false">
+                            <field name="RESTARTONERROR">TRUE</field>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+
+    <statement name="INITIALIZATION">
+      <block type="variables_set">
+        <field name="VAR" id="s" variabletype="">stake</field>
+        <value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+        <next>
+          <block type="variables_set">
+            <field name="VAR" id="sa" variabletype="">stake awal</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+            <next>
+              <block type="variables_set">
+                <field name="VAR" id="m" variabletype="">Martingale</field>
+                <value name="VALUE"><block type="math_number"><field name="NUM">10</field></block></value>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR" id="idx" variabletype="">index</field>
+                    <value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+                    <next>
+                      <block type="variables_set">
+                        <field name="VAR" id="mode" variabletype="">mode</field>
+                        <value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value>
+                        <next>
+                          <block type="variables_set">
+                            <field name="VAR" id="lost" variabletype="">lost</field>
+                            <value name="VALUE"><block type="math_number"><field name="NUM">-1</field></block></value>
+                            <next>
+                              <block type="variables_set">
+                                <field name="VAR" id="svidx" variabletype="">svidx</field>
+                                <value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+                                <next>
+                                  <block type="variables_set">
+                                    <field name="VAR" id="seq" variabletype="">sequence</field>
+                                    <value name="VALUE">
+                                      <block type="lists_create_with"><mutation items="10"></mutation>
+                                        <value name="ADD0"><block type="math_number"><field name="NUM">8</field></block></value>
+                                        <value name="ADD1"><block type="math_number"><field name="NUM">1</field></block></value>
+                                        <value name="ADD2"><block type="math_number"><field name="NUM">6</field></block></value>
+                                        <value name="ADD3"><block type="math_number"><field name="NUM">3</field></block></value>
+                                        <value name="ADD4"><block type="math_number"><field name="NUM">5</field></block></value>
+                                        <value name="ADD5"><block type="math_number"><field name="NUM">4</field></block></value>
+                                        <value name="ADD6"><block type="math_number"><field name="NUM">2</field></block></value>
+                                        <value name="ADD7"><block type="math_number"><field name="NUM">7</field></block></value>
+                                        <value name="ADD8"><block type="math_number"><field name="NUM">9</field></block></value>
+                                        <value name="ADD9"><block type="math_number"><field name="NUM">0</field></block></value>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="variables_set">
+                                        <field name="VAR" id="pred" variabletype="">pred</field>
+                                        <value name="VALUE">
+                                          <block type="lists_getIndex"><mutation statement="false" at="true"></mutation><field name="MODE">GET</field><field name="WHERE">FROM_START</field>
+                                            <value name="VALUE"><block type="variables_get"><field name="VAR" id="seq" variabletype="">sequence</field></block></value>
+                                            <value name="AT"><block type="variables_get"><field name="VAR" id="idx" variabletype="">index</field></block></value>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="variables_set">
+                                            <field name="VAR" id="tgt" variabletype="">target</field>
+                                            <value name="VALUE"><block type="variables_get"><field name="VAR" id="pred" variabletype="">pred</field></block></value>
+                                            <next>
+                                              <block type="notify">
+                                                <field name="NOTIFICATION_TYPE">info</field>
+                                                <value name="MESSAGE"><block type="text"><field name="TEXT">BOT LOADED - BINARYTICK - Seq 8,1,6,3,5,4,2,7,9,0</field></block></value>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+
+    <statement name="SUBMARKET">
+      <block type="trade_definition_tradeoptions" id="opt">
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="DURATION">1</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <value name="AMOUNT"><block type="variables_get"><field name="VAR" id="s" variabletype="">stake</field></block></value>
+      </block>
+    </statement>
+  </block>
+
+  <block type="before_purchase" id="before_main" x="0" y="500">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="variables_set">
+        <field name="VAR" id="t1" variabletype="">T1</field>
+        <value name="VALUE"><block type="last_digit"></block></value>
+        <next>
+          <block type="controls_if"><mutation else="1"></mutation>
+            <value name="IF0"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="mode" variabletype="">mode</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+            <statement name="DO0">
+              <block type="controls_if"><mutation else="1"></mutation>
+                <value name="IF0"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="t1" variabletype="">T1</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="lost" variabletype="">lost</field></block></value></block></value>
+                <statement name="DO0">
+                  <block type="variables_set">
+                    <field name="VAR" id="pred" variabletype="">pred</field>
+                    <value name="VALUE"><block type="variables_get"><field name="VAR" id="lost" variabletype="">lost</field></block></value>
+                    <next>
+                      <block type="variables_set">
+                        <field name="VAR" id="tgt" variabletype="">target</field>
+                        <value name="VALUE"><block type="variables_get"><field name="VAR" id="lost" variabletype="">lost</field></block></value>
+                        <next>
+                          <block type="purchase"><field name="PURCHASE_TYPE">DIGITDIFF</field><value name="BARRIEROFFSET"><block type="variables_get"><field name="VAR" id="pred" variabletype="">pred</field></block></value></block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="notify"><field name="NOTIFICATION_TYPE">warn</field><value name="MESSAGE"><block type="text"><field name="TEXT">WAITING MARTI</field></block></value></block>
+                </statement>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="variables_set">
+                <field name="VAR" id="pred" variabletype="">pred</field>
+                <value name="VALUE">
+                  <block type="lists_getIndex"><mutation statement="false" at="true"></mutation><field name="MODE">GET</field><field name="WHERE">FROM_START</field>
+                    <value name="VALUE"><block type="variables_get"><field name="VAR" id="seq" variabletype="">sequence</field></block></value>
+                    <value name="AT"><block type="variables_get"><field name="VAR" id="idx" variabletype="">index</field></block></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR" id="tgt" variabletype="">target</field>
+                    <value name="VALUE"><block type="variables_get"><field name="VAR" id="pred" variabletype="">pred</field></block></value>
+                    <next>
+                      <block type="purchase"><field name="PURCHASE_TYPE">DIGITDIFF</field><value name="BARRIEROFFSET"><block type="variables_get"><field name="VAR" id="pred" variabletype="">pred</field></block></value></block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+
+  <block type="after_purchase" id="after_main" x="0" y="1300">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="controls_if"><mutation else="1"></mutation>
+        <value name="IF0"><block type="contract_check_result"><field name="CHECK_RESULT">loss</field></block></value>
+        <statement name="DO0">
+          <block type="controls_if"><mutation else="1"></mutation>
+            <value name="IF0"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="mode" variabletype="">mode</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+            <statement name="DO0">
+              <block type="notify"><field name="NOTIFICATION_TYPE">error</field><value name="MESSAGE"><block type="text"><field name="TEXT">STOP - MARTINGALE LOST</field></block></value>
+                <next>
+                  <block type="variables_set"><field name="VAR" id="mode" variabletype="">mode</field><value name="VALUE"><block type="math_number"><field name="NUM">2</field></block></value></block>
+                </next>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="variables_set">
+                <field name="VAR" id="s" variabletype="">stake</field>
+                <value name="VALUE"><block type="math_arithmetic"><field name="OP">MULTIPLY</field><value name="A"><block type="variables_get"><field name="VAR" id="s" variabletype="">stake</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="m" variabletype="">Martingale</field></block></value></block></value>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR" id="lost" variabletype="">lost</field>
+                    <value name="VALUE"><block type="variables_get"><field name="VAR" id="pred" variabletype="">pred</field></block></value>
+                    <next>
+                      <block type="variables_set">
+                        <field name="VAR" id="svidx" variabletype="">svidx</field>
+                        <value name="VALUE"><block type="variables_get"><field name="VAR" id="idx" variabletype="">index</field></block></value>
+                        <next>
+                          <block type="variables_set">
+                            <field name="VAR" id="mode" variabletype="">mode</field>
+                            <value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+                            <next>
+                              <block type="trade_again"></block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="variables_set">
+            <field name="VAR" id="s" variabletype="">stake</field>
+            <value name="VALUE"><block type="variables_get"><field name="VAR" id="sa" variabletype="">stake awal</field></block></value>
+            <next>
+              <block type="controls_if"><mutation else="1"></mutation>
+                <value name="IF0"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="mode" variabletype="">mode</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+                <statement name="DO0">
+                  <block type="variables_set">
+                    <field name="VAR" id="idx" variabletype="">index</field>
+                    <value name="VALUE"><block type="math_arithmetic"><field name="OP">ADD</field><value name="A"><block type="variables_get"><field name="VAR" id="svidx" variabletype="">svidx</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+                    <next>
+                      <block type="variables_set"><field name="VAR" id="mode" variabletype="">mode</field><value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value></block>
+                    </next>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="variables_set">
+                    <field name="VAR" id="idx" variabletype="">index</field>
+                    <value name="VALUE"><block type="math_arithmetic"><field name="OP">ADD</field><value name="A"><block type="variables_get"><field name="VAR" id="idx" variabletype="">index</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="controls_if"><mutation else="1"></mutation>
+                    <value name="IF0"><block type="logic_compare"><field name="OP">GT</field><value name="A"><block type="variables_get"><field name="VAR" id="idx" variabletype="">index</field></block></value><value name="B"><block type="math_number"><field name="NUM">10</field></block></value></block></value>
+                    <statement name="DO0">
+                      <block type="variables_set"><field name="VAR" id="idx" variabletype="">index</field><value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value></block>
+                    </statement>
+                    <statement name="ELSE"></statement>
+                    <next>
+                      <block type="trade_again"></block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+</xml>

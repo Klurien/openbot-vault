@@ -1,0 +1,51 @@
+<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
+  <variables>
+    <variable id="s">stake</variable>
+    <variable id="tgt">target</variable>
+    <variable id="mode">mode</variable>
+    <variable id="streak">streak</variable>
+  </variables>
+  <block type="trade" id="trade1" x="14" y="14">
+    <statement name="SUBMARKET">
+      <block type="market" id="mkt1">
+        <field name="MARKET_LIST">volidx</field>
+        <field name="SUBMARKET_LIST">continuous_indices</field>
+        <field name="SYMBOL_LIST">R_100</field>
+        <field name="TRADETYPECAT_LIST">digits</field>
+        <field name="TRADETYPE_LIST">matches_differs</field>
+        <field name="TYPE_LIST">differs</field>
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <field name="RESTARTONERROR">TRUE</field>
+        <value name="DURATION"><block type="math_number"><field name="NUM">1</field></block></value>
+        <value name="AMOUNT"><block type="variables_get"><field name="VAR" id="s">stake</field></block></value>
+        <value name="BARRIEROFFSET"><block type="variables_get"><field name="VAR" id="tgt">target</field></block></value>
+      </block>
+    </statement>
+    <statement name="INITIALIZATION">
+      <block type="variables_set"><field name="VAR" id="s">stake</field><value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value>
+        <next>
+        <block type="variables_set"><field name="VAR" id="tgt">target</field><value name="VALUE"><block type="math_number"><field name="NUM">4</field></block></value>
+          <next>
+          <block type="variables_set"><field name="VAR" id="mode">mode</field><value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value>
+            <next>
+            <block type="variables_set"><field name="VAR" id="streak">streak</field><value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value></block>
+            </next>
+          </block>
+          </next>
+        </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" x="400" y="14">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="controls_if"><mutation else="1"></mutation><value name="IF0"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="mode">mode</field></block></value><value name="B"><block type="math_number"><field name="NUM">0</field></block></value></block></value><statement name="DO0"><block type="purchase"><field name="PURCHASE_TYPE">DIGITDIFF</field><value name="BARRIEROFFSET"><block type="variables_get"><field name="VAR" id="tgt">target</field></block></value></block></statement><statement name="ELSE"><block type="variables_set"><field name="VAR" id="streak">streak</field><value name="VALUE"><block type="math_number"><field name="NUM">1</field></block></value></block></statement></block>
+    </statement>
+  </block>
+  <block type="after_purchase" x="400" y="300">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="trade_again"></block>
+    </statement>
+  </block>
+</xml>

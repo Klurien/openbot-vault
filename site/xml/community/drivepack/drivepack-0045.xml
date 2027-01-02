@@ -1,0 +1,87 @@
+<xml xmlns="http://www.w3.org/1999/xhtml" collection="false">
+  <block type="trade" id="73vWdDagX-YhN)CtN.3D" x="833" y="-97">
+    <field name="MARKET_LIST">volidx</field>
+    <field name="SUBMARKET_LIST">random_index</field>
+    <field name="SYMBOL_LIST">R_10</field>
+    <field name="TRADETYPECAT_LIST">digits</field>
+    <field name="TRADETYPE_LIST">matchesdiffers</field>
+    <field name="TYPE_LIST">DIGITMATCH</field>
+    <field name="CANDLEINTERVAL_LIST">60</field>
+    <field name="TIME_MACHINE_ENABLED">FALSE</field>
+    <field name="RESTARTONERROR">TRUE</field>
+    <statement name="INITIALIZATION">
+      <block type="math_change" id="jC81*T}(qjh}{]*g19uO">
+        <field name="VAR">LDP</field>
+        <value name="DELTA">
+          <shadow type="math_number" id="|g]|HbIhc$.Z+Y|^-m2m">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+      </block>
+    </statement>
+    <statement name="SUBMARKET">
+      <block type="tradeOptions" id="JbmkI%zMV@X,2IPa/A~e">
+        <field name="DURATIONTYPE_LIST">t</field>
+        <field name="CURRENCY_LIST">USD</field>
+        <value name="DURATION">
+          <block type="math_number" id="D5lOhG~Gz?;Ooipb_Xe@">
+            <field name="NUM">5</field>
+          </block>
+        </value>
+        <value name="AMOUNT">
+          <block type="math_number" id="rtkxF8CMmhgny:2p;eOV">
+            <field name="NUM">1</field>
+          </block>
+        </value>
+        <value name="PREDICTION">
+          <block type="variables_get" id="fas1K,)3h@NIEwk6Fe[0">
+            <field name="VAR">LDP</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="before_purchase" id="tOc)]Xd=cAm0aiy+-8(8" x="838" y="212">
+    <statement name="BEFOREPURCHASE_STACK">
+      <block type="purchase" id="Q;`vp48|v7pG%t@W6`uQ">
+        <field name="PURCHASE_LIST">DIGITMATCH</field>
+      </block>
+    </statement>
+  </block>
+  <block type="after_purchase" id="Vt,CkLeK8E?%BmnB`~M)" x="839" y="280">
+    <statement name="AFTERPURCHASE_STACK">
+      <block type="math_change" id="B59NPBU%mbhoZnnkb%_c">
+        <field name="VAR">LDP</field>
+        <value name="DELTA">
+          <shadow type="math_number" id="*,%36_/ue1LhH#AO6[yY">
+            <field name="NUM">1</field>
+          </shadow>
+        </value>
+        <next>
+          <block type="controls_if" id="#,oBBwvGPea-)vlAWicV">
+            <value name="IF0">
+              <block type="contract_check_result" id=";pbJp}O+gFuTUPb11#Dq">
+                <field name="CHECK_RESULT">loss</field>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="trade_again" id="SO*X=~i(5H%=zQ5%e+J$"></block>
+            </statement>
+            <next>
+              <block type="controls_if" id="$t0jzvKOAbz[bD;+=G,l">
+                <value name="IF0">
+                  <block type="contract_check_result" id="+OZ5fON4f)#+@bc)a2mA">
+                    <field name="CHECK_RESULT">win</field>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="trade_again" id=",XI;{=U`?Hds;$zL1c6Y"></block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

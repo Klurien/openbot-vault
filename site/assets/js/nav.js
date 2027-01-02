@@ -20,9 +20,10 @@
     };
     const comm = mk('community.html', 'Community', 'community');
     const up = mk('upload.html', 'Upload', 'upload');
+    const don = mk('donate.html', '♥ Donate', 'donate');
     const cta = links.querySelector('.nav-cta');
-    if (cta) { links.insertBefore(up, cta); links.insertBefore(comm, up); }
-    else { links.appendChild(comm); links.appendChild(up); }
+    if (cta) { links.insertBefore(don, cta); links.insertBefore(up, don); links.insertBefore(comm, up); }
+    else { links.appendChild(comm); links.appendChild(up); links.appendChild(don); }
   }
 
   // decorative symbol tape (no prices — branding only)

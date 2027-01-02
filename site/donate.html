@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support OpenBot Vault — MPesa Donations</title>
+<meta name="description" content="Support the free Deriv bot archive and Bot Lab via MPesa Kenya. Send Money to 0705 972 870 or use the in-page STK prompt on our Vercel mirror.">
+<link rel="stylesheet" href="assets/fonts/instrument-serif.css">
+<link rel="stylesheet" href="assets/fonts/space-grotesk.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/css/shared.css">
+<style>
+  .donate-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+  .phone-big{font-family:var(--font-mono);font-size:30px;letter-spacing:.04em;color:var(--accent);margin:10px 0}
+  .steps-l{margin:12px 0 0;padding-left:20px;color:var(--muted);line-height:1.9;font-size:14px}
+  .amounts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .amt{padding:9px 14px;border:1px solid var(--border2);background:transparent;color:var(--fg);border-radius:6px;cursor:pointer;font:700 13px var(--font-mono)}
+  .amt.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .stk-status{margin-top:12px;font-size:13px;min-height:20px}
+  .stk-status.ok{color:var(--good)} .stk-status.err{color:var(--danger)} .stk-status.pend{color:var(--warn)}
+  @media(max-width:900px){.donate-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="site-nav"><div class="nav-inner">
+  <a class="brand" href="index.html"><span class="brand-mark">OB</span><span>OpenBot Vault</span></a>
+  <div class="nav-links">
+    <a href="library.html" class="hide-mobile">Library</a>
+    <a href="lab.html" class="hide-mobile">Bot Lab</a>
+    <a href="community.html" class="hide-mobile">Community</a>
+    <a href="sources.html" class="hide-mobile">Sources</a>
+    <a href="donate.html" class="active">Donate</a>
+    <a href="library.html" class="nav-cta">Browse Bots</a>
+  </div>
+</div></nav>
+
+<main class="section" style="padding-top:36px">
+<div class="container" style="max-width:1000px">
+  <div class="section-header">
+    <div><div class="eyebrow">Keep the archive free</div><h2>Support OpenBot Vault</h2>
+      <p>Donations pay for hosting, research time and rate limits. Bots stay free and open — donating never buys signals, profits, or guaranteed wins.</p></div>
+  </div>
+
+  <div class="donate-grid">
+    <div class="config-card">
+      <h3 style="margin:0 0 4px">Option 1 · Send Money directly (works now)</h3>
+      <p class="muted" style="margin:0 0 6px;font-size:14px">MPesa Kenya → <strong style="color:var(--fg)">Send Money</strong> to:</p>
+      <div class="phone-big">0705 972 870</div>
+      <ol class="steps-l">
+        <li>Open <b>MPESA</b> on your phone.</li>
+        <li>Choose <b>Send Money</b>.</li>
+        <li>Enter <b>0705 972 870</b> (<span id="name-hint">OpenBot Vault</span>).</li>
+        <li>Enter any amount and confirm with your PIN.</li>
+        <li>You can use the reference <b>OBV</b> in the note.</li>
+      </ol>
+      <p class="muted" style="font-size:12.5px;margin-top:14px">This is a personal MPesa number, not a paybill — direct Send Money is the correct flow. Never share your MPesa PIN with anyone.</p>
+    </div>
+
+    <div class="config-card">
+      <h3 style="margin:0 0 4px">Option 2 · MPesa STK prompt</h3>
+      <p class="muted" style="margin:0 0 10px;font-size:13.5px">Enter <b>your</b> phone and an amount — an MPesa prompt appears on your phone to approve.</p>
+
+      <div id="stk-unavailable" class="banner-warn" style="display:none">
+        The instant STK prompt runs on our Vercel mirror (same hosting project as the MPesa API).
+        <div style="margin-top:10px"><a class="btn btn-primary btn-sm" id="go-vercel" href="#">Open donation page on Vercel →</a></div>
+        <div style="margin-top:8px;font-size:12px">Or use Option 1 (Send Money) — it works on every device.</div>
+      </div>
+
+      <form id="stk-form">
+        <div class="field">
+          <label>Your MPesa phone</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="0712 345 678" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label>Amount (KES)</label>
+          <div class="amounts" id="amounts">
+            <button type="button" class="amt" data-a="50">50</button>
+            <button type="button" class="amt" data-a="100">100</button>
+            <button type="button" class="amt" data-a="250">250</button>
+            <button type="button" class="amt" data-a="500">500</button>
+          </div>
+          <input id="amount" type="number" min="1" step="1" placeholder="Custom amount">
+        </div>
+        <button class="btn btn-primary btn-block" id="pay-btn" type="submit">Send MPesa prompt</button>
+        <div class="stk-status" id="stk-status" role="status"></div>
+      </form>
+      <p class="muted" style="font-size:12px;margin-top:12px">STK uses the configured Daraja paybill/till. If the prompt fails, use Send Money to 0705 972 870.</p>
+    </div>
+  </div>
+
+  <div class="trust-bar" style="margin-top:26px">
+    <div class="trust-item"><strong>No purchases</strong><span>Every bot and preset remains free.</span></div>
+    <div class="trust-item"><strong>No profit promises</strong><span>Donations don't grant trading advice or signals.</span></div>
+    <div class="trust-item"><strong>Transparent costs</strong><span>Hosting, research time, API rate limits.</span></div>
+    <div class="trust-item"><strong>Demo first</strong><span>Test every bot on a Deriv demo account.</span></div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-bottom">
+  <span>© 2026 OpenBot Vault · Works with Deriv Bot · Not affiliated with Deriv</span>
+  <span><a href="safety.html" style="color:var(--muted)">Safety</a></span>
+</div></div></footer>
+
+<script src="assets/js/nav.js"></script>
+<script>
+(function () {
+  var onVercel = location.hostname.indexOf('vercel.app') !== -1 || location.hostname === 'hereni-jewellery.vercel.app';
+  var VERCEL_URL = 'https://hereni-jewellery.vercel.app/vault/donate.html';
+  var form = document.getElementById('stk-form');
+  var unavailable = document.getElementById('stk-unavailable');
+  var statusEl = document.getElementById('stk-status');
+  var amountInput = document.getElementById('amount');
+
+  document.getElementById('go-vercel').href = VERCEL_URL;
+  if (!onVercel) {
+    unavailable.style.display = 'block';
+    form.style.display = 'none';
+    return;
+  }
+
+  document.querySelectorAll('.amt').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.amt').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      amountInput.value = b.dataset.a;
+    });
+  });
+
+  function setStatus(msg, cls) { statusEl.textContent = msg; statusEl.className = 'stk-status ' + (cls || ''); }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var phone = document.getElementById('phone').value.replace(/[\s-]/g, '');
+    var amount = Number(amountInput.value);
+    if (!/^(?:254|0)?7\d{8}$/.test(phone)) return setStatus('Enter a valid Kenyan number like 0712 345 678.', 'err');
+    if (!amount || amount < 1) return setStatus('Enter an amount of at least 1 KES.', 'err');
+    var btn = document.getElementById('pay-btn');
+    btn.disabled = true; btn.textContent = 'Sending prompt…';
+    try {
+      var res = await fetch('/api/stk-push', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber: phone, amount: Math.round(amount), accountReference: 'OPENBOT-VAULT', transactionDesc: 'OpenBot Vault donation' })
+      });
+      var data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'STK push failed');
+      setStatus('Check your phone — enter your MPesa PIN. Waiting for confirmation…', 'pend');
+      var id = data.checkoutRequestId;
+      var tries = 0;
+      var timer = setInterval(async function () {
+        tries++;
+        try {
+          var sr = await fetch('/api/stk-status?checkoutRequestId=' + encodeURIComponent(id));
+          var sd = await sr.json();
+          if (sd.status === 'success') { clearInterval(timer); setStatus('✅ Donation received — thank you!', 'ok'); resetBtn(); }
+          else if (sd.status === 'failed') { clearInterval(timer); setStatus('Payment not completed: ' + (sd.error || sd.resultDesc || 'cancelled') + '. You can Send Money to 0705 972 870.', 'err'); resetBtn(); }
+          else if (tries > 20) { clearInterval(timer); setStatus('Still pending — if you approved it, thank you! MPesa may take a moment.', 'pend'); resetBtn(); }
+        } catch (_) { if (tries > 20) { clearInterval(timer); resetBtn(); } }
+      }, 3000);
+    } catch (err) {
+      setStatus(err.message || 'Could not start MPesa prompt. Use Send Money to 0705 972 870.', 'err');
+      resetBtn();
+    }
+    function resetBtn(){ btn.disabled = false; btn.textContent = 'Send MPesa prompt'; }
+  });
+})();
+</script>
+</body>
+</html>

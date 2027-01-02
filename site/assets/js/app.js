@@ -1,4 +1,4 @@
-// OpenBot Vault app layer: Supabase auth + shared UI helpers.
+// Klurien Bots app layer: Supabase auth + shared UI helpers.
 const cfg = window.OB_CONFIG || {};
 export const CONFIG = cfg;
 export const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);

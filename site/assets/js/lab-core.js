@@ -1,5 +1,5 @@
 /**
- * OpenBot Vault — Bot Lab core
+ * Klurien Bots — Bot Lab core
  *
  * Deterministically defines 100,000 Deriv Bot XML presets (4 families x 25,000)
  * generated from two MIT-licensed Binary Pro template bots:
@@ -388,12 +388,12 @@ export function xmlForPreset(preset, templates) {
   }
 
   // provenance header (XML comment, ignored by Blockly)
-  const note = `OpenBot Vault Lab preset ${preset.id} | ${fam.name}: ${preset.variant.label} | start side ${preset.side} (${preset.sideName}) | ${preset.symbol.name} (${preset.symbol.code}) | ${preset.duration} tick(s) | flat stake ${stake} USD | take profit ${tp} USD | max loss ${sl} USD | generated from Binary Pro template ${fam.templateFile} (MIT) | no profit is promised`;
+  const note = `Klurien Bots Lab preset ${preset.id} | ${fam.name}: ${preset.variant.label} | start side ${preset.side} (${preset.sideName}) | ${preset.symbol.name} (${preset.symbol.code}) | ${preset.duration} tick(s) | flat stake ${stake} USD | take profit ${tp} USD | max loss ${sl} USD | generated from Binary Pro template ${fam.templateFile} (MIT) | no profit is promised`;
   xml = xml.replace(/<xml\b[^>]*>/, (m) => `${m}\n  <!-- ${note} -->`);
 
   return xml;
 }
 
 export function downloadName(preset) {
-  return `openbot-vault-${preset.id}-${preset.family.key}-${preset.symbol.code}-${preset.duration}t.xml`;
+  return `klurien-bots-${preset.id}-${preset.family.key}-${preset.symbol.code}-${preset.duration}t.xml`;
 }

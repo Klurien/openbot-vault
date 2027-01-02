@@ -1,4 +1,4 @@
-// Shared DOM utilities for OpenBot Vault site
+// Shared DOM utilities for Klurien Bots site
 export function qs(s, r=document) {return r.querySelector(s)}
 export function qsa(s, r=document) {return Array.from(r.querySelectorAll(s))}
 export function ce(tag, attrs={}, text=''){

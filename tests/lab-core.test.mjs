@@ -135,7 +135,7 @@ test('XML generation covers every family, variant and starting side and is well 
         const xml = lab.xmlForPreset(preset, templates);
         n += 1;
         // metadata comment
-        assert.ok(xml.includes(`OpenBot Vault Lab preset ${preset.id}`));
+        assert.ok(xml.includes(`Klurien Bots Lab preset ${preset.id}`));
         assert.ok(!/--[^>]/.test(xml.match(/<!--[\s\S]*?-->/)[0].slice(4, -3)), 'comment must not contain --');
         // market, duration, stake, limits, side
         assert.ok(xml.includes(`<field name="SYMBOL_LIST">${preset.symbol.code}</field>`));

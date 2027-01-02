@@ -1,4 +1,4 @@
-// Simple client-side search for OpenBot Vault Library
+// Simple client-side search for Klurien Bots Library
 // Uses the community.json data for indexing
 
 export function buildIndex(bots) {
